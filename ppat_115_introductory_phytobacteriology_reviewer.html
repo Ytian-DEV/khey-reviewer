@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PPat 115 — Introductory Phytobacteriology Reviewer</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Light Mode — Calm Botanical Mist */
+    --bg-base: #f2f5f3;
+    --bg-grad-1: rgba(27, 127, 92, 0.09);
+    --bg-grad-2: rgba(148, 184, 168, 0.14);
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-strong: rgba(255, 255, 255, 0.84);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-border-outer: rgba(15, 35, 26, 0.08);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 35, 26, 0.04);
+    --shadow-sm: 0 2px 10px rgba(16, 36, 28, 0.05), 0 1px 2px rgba(16, 36, 28, 0.04);
+    --shadow-md: 0 10px 30px rgba(16, 36, 28, 0.07), 0 2px 8px rgba(16, 36, 28, 0.04);
+    --shadow-nav: 0 12px 36px rgba(16, 36, 28, 0.12), 0 2px 8px rgba(16, 36, 28, 0.06);
+
+    --text-primary: #111c17;
+    --text-secondary: #46574f;
+    --text-tertiary: #6d7f76;
+
+    --accent: #1b7f5c;
+    --accent-hover: #15694b;
+    --accent-soft: rgba(27, 127, 92, 0.12);
+    --accent-border: rgba(27, 127, 92, 0.28);
+    --accent-text: #ffffff;
+
+    --correct: #1a8754;
+    --correct-soft: rgba(26, 135, 84, 0.12);
+    --correct-border: rgba(26, 135, 84, 0.35);
+
+    --wrong: #cf3639;
+    --wrong-soft: rgba(207, 54, 57, 0.11);
+    --wrong-border: rgba(207, 54, 57, 0.34);
+
+    --warn-bg: rgba(180, 120, 20, 0.09);
+    --warn-border: rgba(180, 120, 20, 0.28);
+    --warn-text: #7a4f06;
+
+    --table-stripe: rgba(15, 35, 26, 0.025);
+    --table-border: rgba(15, 35, 26, 0.08);
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    --radius-sm: 13px;
+    --radius-pill: 9999px;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme="dark"] {
+    --bg-base: #0c1210;
+    --bg-grad-1: rgba(52, 211, 153, 0.11);
+    --bg-grad-2: rgba(30, 64, 52, 0.22);
+    --glass-bg: rgba(24, 33, 29, 0.66);
+    --glass-bg-strong: rgba(28, 39, 34, 0.84);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-outer: rgba(255, 255, 255, 0.08);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.38);
+    --shadow-nav: 0 14px 40px rgba(0, 0, 0, 0.55);
+
+    --text-primary: #eef4f1;
+    --text-secondary: #a8bab1;
+    --text-tertiary: #798d83;
+
+    --accent: #34c78b;
+    --accent-hover: #45d69a;
+    --accent-soft: rgba(52, 199, 139, 0.16);
+    --accent-border: rgba(52, 199, 139, 0.36);
+    --accent-text: #062116;
+
+    --correct: #3ad18c;
+    --correct-soft: rgba(58, 209, 140, 0.15);
+    --correct-border: rgba(58, 209, 140, 0.4);
+
+    --wrong: #f06568;
+    --wrong-soft: rgba(240, 101, 104, 0.15);
+    --wrong-border: rgba(240, 101, 104, 0.4);
+
+    --warn-bg: rgba(245, 180, 60, 0.11);
+    --warn-border: rgba(245, 180, 60, 0.3);
+    --warn-text: #f3c974;
+
+    --table-stripe: rgba(255, 255, 255, 0.03);
+    --table-border: rgba(255, 255, 255, 0.09);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 600px at 12% -5%, var(--bg-grad-1), transparent 60%),
+      radial-gradient(800px 600px at 88% 10%, var(--bg-grad-2), transparent 65%),
+      var(--bg-base);
+    background-attachment: fixed;
+    line-height: 1.55;
+    padding-bottom: 104px;
+    transition: background-color 0.35s var(--spring), color 0.35s var(--spring);
+  }
+
+  /* Liquid Glass Surface */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-md), var(--glass-specular);
+    border-radius: var(--radius-lg);
+  }
+
+  .glass-subtle {
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border-outer);
+    border-radius: var(--radius-md);
+  }
+
+  /* Top Floating Header */
+  .topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+    max-width: 960px;
+    margin: 12px auto 0;
+    padding: 0 16px;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px 8px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm), var(--glass-specular);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    display: none;
+  }
+
+  @media (min-width: 600px) {
+    .brand-sub { display: inline; }
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .score-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s var(--spring), background-color 0.2s ease;
+  }
+
+  .icon-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* Main Container */
+  .container {
+    max-width: 960px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+
+  .view {
+    animation: viewEnter 0.36s var(--spring);
+  }
+
+  @keyframes viewEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Typography */
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: var(--text-secondary);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  /* Capsule Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-strong);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm), var(--glass-specular);
+    transition: transform 0.25s var(--spring), background-color 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn:hover { border-color: var(--accent-border); }
+  .btn:active { transform: scale(0.96); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(27, 127, 92, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: transparent;
+  }
+
+  .btn-sm {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--text-secondary);
+  }
+
+  .btn-ghost:hover {
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+  }
+
+  /* Cards & Grids */
+  .card {
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 18px; }
+  }
+
+  .hero-card {
+    padding: clamp(24px, 5vw, 40px);
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .topic-tile {
+    text-align: left;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm), var(--glass-specular);
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.28s var(--spring), border-color 0.2s ease;
+  }
+
+  .topic-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+  }
+
+  .topic-tile:active { transform: scale(0.98); }
+
+  .topic-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .topic-tile-title {
+    font-weight: 650;
+    font-size: 0.98rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .topic-tile-meta {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+  }
+
+  /* Horizontal Pill Scroller */
+  .pill-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .pill-bar::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0;
+    padding: 8px 15px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+    white-space: nowrap;
+  }
+
+  .pill:hover { color: var(--text-primary); border-color: var(--accent-border); }
+
+  .pill.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(27, 127, 92, 0.24);
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--table-border);
+    margin: 12px 0 18px;
+    background: var(--glass-bg-subtle);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--table-border);
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 650;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-tertiary);
+    background: var(--table-stripe);
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+
+  /* Callouts & Notes */
+  .callout {
+    padding: 15px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 0.89rem;
+    margin: 16px 0;
+  }
+
+  .callout strong { color: inherit; }
+
+  .callout-title {
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .callout ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  .callout li { margin-bottom: 4px; }
+
+  /* Progress Bar */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--table-border);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transition: width 0.4s var(--spring);
+  }
+
+  .progress-text {
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Question Cards */
+  .q-card {
+    padding: 20px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm), var(--glass-specular);
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 650;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border-outer);
+    color: var(--text-secondary);
+  }
+
+  .tag-accent {
+    background: var(--accent-soft);
+    border-color: transparent;
+    color: var(--accent);
+  }
+
+  .q-prompt {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tf-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.91rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: transform 0.2s var(--spring), background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .option-btn:active:not(:disabled) { transform: scale(0.99); }
+  .option-btn:disabled { cursor: default; }
+
+  .option-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-outer);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+    color: var(--text-primary);
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--correct);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-soft);
+    border-color: var(--wrong-border);
+    color: var(--text-primary);
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--wrong);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .explanation {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border-outer);
+    color: var(--text-secondary);
+    animation: viewEnter 0.26s var(--spring);
+  }
+
+  .explanation.is-correct {
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+  }
+
+  .explanation.is-wrong {
+    background: var(--wrong-soft);
+    border-color: var(--wrong-border);
+  }
+
+  .exp-lead {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+
+  /* Revealable & Self-Graded Inputs */
+  .answer-input, .essay-box {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-strong);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .answer-input:focus, .essay-box:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .essay-box {
+    min-height: 84px;
+    resize: vertical;
+  }
+
+  .reveal-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--accent-border);
+    animation: viewEnter 0.26s var(--spring);
+  }
+
+  .reveal-answer {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .reveal-list {
+    margin: 6px 0 10px;
+    padding-left: 20px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+  }
+
+  .reveal-list li { margin-bottom: 4px; }
+
+  .self-grade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .grade-btn {
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+
+  .grade-btn.hit.selected, .grade-btn.hit:hover {
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+    color: var(--correct);
+  }
+
+  .grade-btn.miss.selected, .grade-btn.miss:hover {
+    background: var(--wrong-soft);
+    border-color: var(--wrong-border);
+    color: var(--wrong);
+  }
+
+  /* Matching Grid */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .match-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .match-col-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+    margin-bottom: 2px;
+  }
+
+  .match-item {
+    width: 100%;
+    text-align: left;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-subtle);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.22s var(--spring);
+    line-height: 1.35;
+  }
+
+  .match-item:hover:not(:disabled) {
+    border-color: var(--accent-border);
+  }
+
+  .match-item.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .match-item.matched {
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+    color: var(--text-secondary);
+    cursor: default;
+  }
+
+  .match-item.shake {
+    background: var(--wrong-soft);
+    border-color: var(--wrong-border);
+    animation: shake 0.32s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* Drill Toolbar */
+  .drill-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-select {
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-border-outer);
+    background: var(--glass-bg-strong);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Floating Bottom Liquid Glass Tab Bar */
+  .bottom-nav-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+
+  .bottom-nav {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-nav), var(--glass-specular);
+    max-width: 100%;
+  }
+
+  .nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.28s var(--spring);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 440px) {
+    .nav-tab {
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      gap: 5px;
+    }
+  }
+
+  .nav-tab:hover { color: var(--text-primary); }
+
+  .nav-tab.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: 0 4px 14px rgba(27, 127, 92, 0.28);
+  }
+
+  .nav-tab svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .formula-box {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    padding: 12px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--table-border);
+    color: var(--text-primary);
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+
+  .topic-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .muted { color: var(--text-tertiary); font-size: 0.85rem; }
+  .section-gap { margin-top: 22px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="brandHomeBtn" type="button" aria-label="Go to overview">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">PPat 115 Reviewer</span>
+      <span class="brand-sub">Introductory Phytobacteriology</span>
+    </button>
+    <div class="topbar-actions">
+      <div class="score-pill" id="globalScorePill" title="Overall drill score">0 / 0</div>
+      <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme" title="Switch light / dark mode">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="appMain"></main>
+
+<div class="bottom-nav-wrap">
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="nav-tab active" data-nav="home" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-tab" data-nav="topics" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Topics</span>
+    </button>
+    <button class="nav-tab" data-nav="drills" type="button">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Drills</span>
+    </button>
+    <button class="nav-tab" data-nav="cheatsheet" type="button">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+      <span>Cheat Sheet</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. CURRICULUM DATA (Strictly grounded in PPat 115 Exercises 1–7 PDFs)
+     ========================================================================= */
+
+  const TOPICS = [
+    {
+      id: 'ex1',
+      code: 'Ex. 1',
+      title: 'Diagnosis of Bacterial Diseases of Plants',
+      subtitle: 'Symptoms, signs, bacterial ooze induction & Gram staining',
+      sections: [
+        {
+          heading: 'Disease Categories, Symptoms & Causal Organisms',
+          headers: ['Disease Type', 'Key Symptoms & Signs', 'Causal Organism(s)'],
+          rows: [
+            ['Bacterial Soft Rots', 'Water-soaked lesion; cream-colored, slimy, mushy mass of disorganized plant cells & bacteria; almost always emits a repulsive odor. Occurs in field, transit, and storage.', 'Pectobacterium carotovorum pv. carotovorum (carrot soft rot shown)'],
+            ['Bacterial Wilt', 'Sudden wilting. Young plants die rapidly; older plants first wilt at youngest leaves or one-sided, then wilt permanently. Tomato: excessive adventitious roots, discolored vascular tissues (browning of inner stem), whitish bacterial ooze in clear water.', 'Ralstonia solanacearum (formerly Pseudomonas solanacearum); Erwinia tracheiphila'],
+            ['Leaf Spots & Blights', 'Usually water-soaked; necrotic, circular, sometimes with a yellowish halo. Dicots: restricted by large veins (angular). Monocots: appear as streaks or stripes.', 'Pseudomonas or Xanthomonas'],
+            ['Galls on Stems & Roots (Crown Gall)', 'Young galls: smooth and somewhat spongy. Older galls: rough, hard, woody. Solid throughout (unlike insect galls). Plants become stunted and lack vigor.', 'Agrobacterium (e.g., A. tumefaciens in rose crown gall), Pseudomonas, Rhizobacter, Rhodococcus']
+          ]
+        },
+        {
+          heading: 'Diagnostic Detection & Ooze Induction Methods',
+          headers: ['Method / Specimen', 'Procedure Highlights', 'What to Look For'],
+          rows: [
+            ['3 Helpful Detection Approaches', '(a) Examination of bacterial ooze in infected tissues, (b) Inducing bacterial ooze, (c) Detection by staining.', 'Associating the causal agent with diseased symptoms'],
+            ['Inducing Bacterial Ooze (3 methods)', 'Test tube ooze technique, Moist chamber method, Slide ooze technique. (Bacterial ooze test = simplest and quickest method to identify bacterial infection.)', 'Milky/whitish bacterial exudates streaming into water'],
+            ['Leaf Spot & Blight Specimens', 'Cut small section -> mount in a drop of sterile water on clean glass slide -> examine under microscope.', 'Bacteria streaming/coming out from tissue edges toward the water'],
+            ['Fleshy Tissues & Wilt-Affected Stem', 'Cut diseased tissue -> suspend in test tube with clean water against transmitted light. Also check foul odor & inner stem browning.', 'Milky exudates oozing out; allow ooze for ~15 min before making smear for Gram stain']
+          ]
+        },
+        {
+          heading: 'Gram Staining Procedure (Exercise 1 Protocol)',
+          headers: ['Step', 'Reagent / Action', 'Timing'],
+          rows: [
+            ['1. Smear', 'Loopful of ooze (after ~15 min) on clean glass slide; air dry & heat fix.', 'Air dry + heat fix'],
+            ['2a–b. Primary Stain', 'Thinly smear with ammonium oxalate crystal violet -> wash with tap water.', '1 min'],
+            ['2c–d. Mordant', 'Immerse in Gram Iodine solution -> wash with tap water & carefully blot dry.', '1 min'],
+            ['2e. Decolorizer', 'Decolorize with gentle agitation in 95% ethyl alcohol -> carefully blot dry.', '30 sec'],
+            ['2f–h. Counterstain & View', 'Counterstain with safranin -> wash with tap water, air dry -> examine under oil immersion.', '10 sec']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>Dicot vs. Monocot leaf spots:</strong> Dicot spots are restricted by large veins and appear <em>angular</em>; monocot spots appear as <em>streaks or stripes</em>.',
+        '<strong>Bacterial crown gall vs. Insect gall:</strong> Bacterial galls (<em>Agrobacterium tumefaciens</em>) are <em>solid throughout</em>, whereas insect galls are not.',
+        '<strong>Old vs. New name trap:</strong> <em>Ralstonia solanacearum</em> was formerly <em>Pseudomonas solanacearum</em>.'
+      ],
+      quickCheck: [
+        {
+          q: 'Which method is described in Exercise 1 as the simplest and quickest method to identify bacterial infection?',
+          options: ['Moist chamber incubation for 72 hours', 'Bacterial ooze test', 'Dilution plate count', 'Sudan Black B staining'],
+          answer: 1,
+          exp: 'Slide 11 states that the bacterial ooze test is the simplest and quickest method to identify bacterial infection.'
+        },
+        {
+          q: 'How do bacterial leaf spots typically appear on monocot leaves?',
+          options: ['Angular spots restricted by large veins', 'Solid woody galls', 'Streaks or stripes', 'Mushy lesions with foul odor'],
+          answer: 2,
+          exp: 'On monocots, leaf spots and blights appear as streaks or stripes; on dicots, they appear angular when restricted by large veins.'
+        },
+        {
+          q: 'In Exercise 1 Gram staining, how long is the smear decolorized in 95% ethyl alcohol?',
+          options: ['10 seconds', '30 seconds', '1 minute', '5 minutes'],
+          answer: 1,
+          exp: 'Step 2e specifies decolorizing for 30 seconds with gentle agitation in 95% ethyl alcohol (safranin is 10 sec; crystal violet and iodine are 1 min each).'
+        }
+      ]
+    },
+    {
+      id: 'ex2',
+      code: 'Ex. 2',
+      title: 'Preparation of Culture Media',
+      subtitle: 'Classifications, 7 bacteriological media recipes, pH & sterilization',
+      sections: [
+        {
+          heading: 'Classification of Culture Media',
+          headers: ['Basis', 'Types & Definitions', 'Examples in Slides'],
+          rows: [
+            ['Physical State', 'Liquid (do not solidify above freezing); Solid (solid above freezing): (1) Liquefiable/reversible (agar/gelatin; solid agar melts ~100°C, liquid agar solidifies ~42°C) and (2) Non-liquefiable (do not melt with temperature).', 'Liquid: NB. Liquefiable solid: NA. Non-liquefiable solid: boiled & sterilized rice grains or sorghum seeds.'],
+            ['Chemical Composition', 'Synthetic / Chemically-defined (precisely chemically defined); Non-synthetic / Complex (at least one ingredient not chemically defined).', 'Complex: Nutrient Agar (NA), Potato Dextrose Peptone Agar (PDPA/PDA).'],
+            ['Function', 'General purpose (broad spectrum); Enriched (complex organics like blood, serum, hemoglobin, vitamins, amino acids); Selective (inhibits some microbes, allows others); Differential (multiple microbes grow, distinguished by color/reactions).', 'General: NA, TGYA. Enriched: Chocolate / Blood Agar. Selective: MSA (7.5% NaCl for S. aureus). Differential: EMBA (E. coli = greenish metallic sheen; E. aerogenes = pink/buff w/ darker centers; P. aeruginosa = colorless).'],
+            ['Selectivity (Plant Pathology)', '1. Non-selective (PDA for fungi, NA for bacteria); 2. Selective (PCNB & Komada for Fusarium); 3. Semi-selective (PARP for Pythium & Phytophthora); 4. Differential (e.g., distinguishing Pectobacterium); 5. Selective-differential.', 'Choice depends on target pathogen, sample type (plant tissue, soil, seed), and purpose.']
+          ]
+        },
+        {
+          heading: 'Recipes of Commonly Used Bacteriological Media (per 1 L)',
+          headers: ['Medium', 'Target / Purpose', 'Composition & Special Notes'],
+          rows: [
+            ['1. Nutrient Agar (NA) & Nutrient Broth (NB)', 'Universal media for bacteria', 'Beef extract 3.0 g, Peptone 5.0 g, Agar 15–20 g (omit for NB), dH2O 1000 mL. Dehydrated NA: 23 g per 1 L dH2O; pH 7.2–7.4.'],
+            ['2. PDPA (Slide 5 labels it PDA)', 'Pectobacterium or soft-rotting Erwinia species', 'Potato water/infusion (250 g potato boiled in 500 mL water), Dextrose 20 g, Peptone 10 g, Agar 20 g (melted in 500 mL dH2O) = 1 L total.'],
+            ['3. Wakimoto\'s Semi-Synthetic Medium', 'Xanthomonas oryzae pv. oryzae', 'Potato 300 g, Ca(NO3)2·4H2O 0.5 g, Na2HPO4·12H2O 2.0 g, Peptone 5.0 g, Sucrose 20.0 g, Agar 15.0 g, H2O 1 L.'],
+            ['4. Tetrazolium Chloride Agar (TZCA / TTC)', 'Differential medium for Ralstonia solanacearum', 'Comp A: Peptone 10 g, Dextrose 5 g, Casein hydrolysate 1 g, Agar 15 g, dH2O 1000 mL. Comp B: TZC salt 0.5 g / 100 mL dH2O (1 mL added per 100 mL Comp A). Virulent = irregular, fluidal white colonies w/ distinct pink/reddish center; Avirulent = lack pink center or appear red.'],
+            ['5. YDC (Yeast extract-Dextrose-CaCO3)', 'Usual medium for storing bacteria for longer periods', 'Yeast extract 10 g, Dextrose (Glucose)* 20.0 g (autoclave separately), CaCO3 20.0 g (finely ground so it won\'t precipitate quickly), Agar 15–20 g.'],
+            ['6. King\'s Medium B (KMB)', 'Distinguishes fluorescent vs. non-fluorescent Pseudomonas species', 'Proteose peptone #3 (Difco) 20.0 g, K2HPO4·3H2O 1.5 g, MgSO4·7H2O 1.5 g, Agar 15–20 g; pH adjusted to 7.2–7.4.'],
+            ['7. Crystal Violet Pectate (CVP)', 'Selective medium for pectolytic Erwinia or Pectobacterium', 'No recipe listed on slide 14.']
+          ]
+        },
+        {
+          heading: 'pH Adjustment & Sterilization Parameters',
+          headers: ['Parameter', 'Standard Values / Rules', 'Container Autoclave Exposure (121–123°C)'],
+          rows: [
+            ['Optimal pH', 'Bacteria: 7.2 (higher than fungi). Fungi: 5.5–6.0. Adjust using 0.1 N HCl or 0.1 N NaOH.', '1 L Erlenmeyer flask (EF): 20–25 mins'],
+            ['Volume-Based pH Method', 'Small volumes (up to 3 L): adjust directly. Large volumes (>3–4 L): titrate a known aliquot first.', '500 mL EF: 17–22 mins'],
+            ['Sterilization Methods', 'Autoclave/Pressure cooker: 15 psi for 15–30 mins. Filter sterilizer/Millipore (0.22 µm): heat-unstable compounds (enzymes, vitamins). Dry heat oven: 180°C for 1 hr or more.', '125 mL EF: 12–14 mins; 18×150 mm tubes: 12–14 mins; 38×200 mm tubes: 15–20 mins']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>Slide Conflict Flag (TZCA/TTC):</strong> Slide 12 says Components A & B are autoclaved separately at 15 psi for 15 min and 1 mL TZC (0.5%) is added per 100 mL medium cooled to "45–100°C" (likely a typo for 45–50°C). Slide 19 (TTC Protocol) states <strong>Do NOT autoclave TTC</strong> — filter-sterilize 1% TTC stock through a 0.22 µm filter, protect from light at 4°C, and add 5 mL per 1 L agar cooled to 50–55°C. Know both and confirm which protocol your instructor tests!',
+        '<strong>Slide Wording Notes:</strong> Slide 5 labels Potato Dextrose Peptone Agar as "(PDA)" while Slide 10 uses "(PDPA)". Slide 6 writes "Chocolate of blood Agar" (meant "Chocolate or Blood Agar").',
+        '<strong>Agar Temperatures:</strong> Solid agar melts at ~<strong>100°C</strong> and liquid agar solidifies at ~<strong>42°C</strong>.'
+      ],
+      quickCheck: [
+        {
+          q: 'On TZCA medium, how do virulent colonies of Ralstonia solanacearum appear?',
+          options: ['Solid dark red without a pink center', 'Greenish metallic sheen', 'Irregular, fluidal white colonies with a distinct pink or reddish center', 'Colorless translucent colonies'],
+          answer: 2,
+          exp: 'Slide 12 distinguishes virulent R. solanacearum (irregular, fluidal white with pink/reddish center) from avirulent colonies (lack pink center or appear red).'
+        },
+        {
+          q: 'Which medium is used to distinguish fluorescent from non-fluorescent Pseudomonas species?',
+          options: ['Wakimoto\'s Semi-Synthetic Medium', 'King\'s Medium B (KMB)', 'YDC Medium', 'Crystal Violet Pectate (CVP)'],
+          answer: 1,
+          exp: 'King\'s Medium B (KMB) distinguishes fluorescent and non-fluorescent Pseudomonas species (pH 7.2–7.4).'
+        },
+        {
+          q: 'What is the optimal pH requirement for bacteria compared to fungi according to Exercise 2?',
+          options: ['5.5–6.0 for bacteria; 7.2 for fungi', '7.2 for bacteria; 5.5–6.0 for fungi', '4.5 for bacteria; 8.0 for fungi', '7.0 for both bacteria and fungi'],
+          answer: 1,
+          exp: 'Bacteria require higher pH than fungi: optimal is 7.2 for bacteria and 5.5–6.0 for fungi.'
+        }
+      ]
+    },
+    {
+      id: 'ex3',
+      code: 'Ex. 3',
+      title: 'Isolation of Plant Pathogenic Bacteria',
+      subtitle: 'The Five I\'s, pure culture principles & tissue-specific isolation',
+      sections: [
+        {
+          heading: 'The Five I\'s of Culturing Microorganisms',
+          headers: ['Step ("I")', 'Definition'],
+          rows: [
+            ['1. Inoculation', 'Introducing a tiny sample into a culture medium.'],
+            ['2. Isolation', 'Separating one species from another on an adequate nutrient source so separated cells grow into a colony (theoretically a pure culture).'],
+            ['3. Incubation', 'Growing microbes under proper conditions (e.g., temperature-controlled environment conducive to multiplication).'],
+            ['4. Inspection', 'Observation of characteristics to gather data.'],
+            ['5. Identification', 'Use of data and correlation to identify the organism to exact species.']
+          ]
+        },
+        {
+          heading: 'Bacterial Isolation Techniques',
+          headers: ['Technique', 'Procedure & Key Numbers', 'Notes'],
+          rows: [
+            ['1. Streak Plate Method', 'Spread a loopful of sample over agar surface in a pattern that gradually thins out the sample. Incubate 24–48 hrs.', 'Pick distinct colonies and transfer onto agar slants.'],
+            ['2a. Serial Dilution Pour Plate (Liquefied agar blanks)', 'Inoculate sample serially into cooled (~45°C) liquid agar tubes -> pour into sterile Petri plates -> harden -> incubate 24–48 hrs.', 'Choose plates with 30–300 colonies; transfer isolated colonies to slants.'],
+            ['2b. Serial Dilution Pour Plate (Water/broth/saline blanks)', 'Serially dilute in sterile water/saline (9 mL blanks, 1 mL transfers) -> pipette ~1 mL into sterile plates -> pour 10–15 mL melted agar cooled to ~45°C -> incubate 24–48 hrs.', 'Also enables quantifying microorganisms per mL/g of sample (30–300 colony range).'],
+            ['Serial Dilution & Spread Plate', '1 mL serial transfers (1:10 to 1:100,000) -> plate 0.1 mL onto plated NA.', 'Shown on Slide 8 diagram.']
+          ]
+        },
+        {
+          heading: 'Pure Culture Rules & Plant Tissue Sampling',
+          headers: ['Category', 'Exact Slide Protocol / Sampling Site'],
+          rows: [
+            ['3 Pure Culture Requirements', '1. All apparatus & media must be previously sterilized; 2. Desired bacterium separated from mixtures into sterilized medium; 3. Other microorganisms prevented from subsequently entering.'],
+            ['Necrotic / Localized Lesions', 'Wash w/ running water -> rinse in sdH2O -> blot dry -> cut 2–3 mm² sections from margin of actively growing lesions -> place 3–5 sections in drop of sdH2O on flame-sterilized slide -> check ooze under LPO (ooze 3–5 mins) -> stir & streak loopful -> incubate room temp 48–72 hrs -> transfer single colony to NA slant.'],
+            ['Soft Rot Diseases', 'Take 2–3 mm² sections from inner affected parts at the advancing margin of the rot.'],
+            ['Vascular Wilts', 'Take sections from vascular tissues of the upper part of the stem.'],
+            ['Galls, Cankers, etc.', 'Take sections from inner affected tissues. (Surface-disinfest in 10% Clorox, rinse in distilled water, blot, macerate in sterile water, dilute 1:10–1:1000, plate 0.5 mL, incubate 48–72 hrs.)']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>Why the advancing margin?</strong> For necrotic lesions and soft rot, cut <strong>2–3 mm²</strong> sections from the <em>margin of actively growing lesions / advancing margin</em> (not dead center) to avoid secondary saprophytes.',
+        '<strong>Incubation time difference:</strong> General streak/pour plates list <strong>24–48 hrs</strong>, while direct isolation from necrotic lesions and soft rot/wilt/gall/canker tissues lists <strong>48–72 hrs</strong>.',
+        '<strong>4 Diseases isolated in Ex. 3:</strong> Bacterial wilt of tomato, bacterial leaf spot of tomato/pepper, bacterial leaf blight of rice, and soft rot of vegetables.'
+      ],
+      quickCheck: [
+        {
+          q: 'From which part of a wilted plant should tissue sections be taken for isolating vascular wilt bacteria?',
+          options: ['The outer epidermis of the lower root', 'Vascular tissues of the upper part of the stem', 'Dried necrotic leaf tips', 'Soil adhering to the crown'],
+          answer: 1,
+          exp: 'Slide 11 specifies taking sections from the vascular tissues of the upper part of the stem for vascular wilts.'
+        },
+        {
+          q: 'In the necrotic lesion isolation procedure, under which microscope objective do you examine the tissue for bacterial ooze?',
+          options: ['Oil Immersion Objective (OIO)', 'High Power Objective (HPO)', 'Low Power Objective (LPO)', 'Scanning objective only'],
+          answer: 2,
+          exp: 'Slide 10 Step 3 directs examining the 3–5 sections directly under LPO and allowing bacteria to ooze out for 3–5 minutes.'
+        },
+        {
+          q: 'Which of the following is NOT one of the Five I\'s of culturing microorganisms?',
+          options: ['Inoculation', 'Incubation', 'Inactivation', 'Inspection'],
+          answer: 2,
+          exp: 'The Five I\'s are Inoculation, Isolation, Incubation, Inspection, and Identification.'
+        }
+      ]
+    },
+    {
+      id: 'ex4',
+      code: 'Ex. 4',
+      title: 'Bacterial Concentration & Standardization',
+      subtitle: 'Hemocytometer, Dilution Plate Method (CFU/mL) & Spectrophotometer (OD)',
+      sections: [
+        {
+          heading: 'Three Routine Methods & Why Concentration Matters',
+          headers: ['Method', 'Type & Tool', 'Key Principle'],
+          rows: [
+            ['1. Direct Count', 'Hemocytometer / counting chamber', 'Counts cells directly in a known volume under a microscope (counts live + dead unless stained).'],
+            ['2. Indirect Method', 'Dilution plating (pour plate / surface spread plate)', 'Counts viable colonies (CFU/mL) on plates showing 30–300 colonies after 24–48 hrs incubation.'],
+            ['3. Optical Density (OD)', 'Spectrophotometer (turbidimetric measurement)', 'Measures light absorbed/scattered or transmitted; more turbid = more light absorbed, less transmitted.']
+          ]
+        },
+        {
+          heading: 'Hemocytometer (Improved Neubauer) Specifications & Counting',
+          headers: ['Feature', 'Exact Specification from Slides'],
+          rows: [
+            ['Etymology & Inventor', 'Hemo (blood) + Cyto (cell) + Meter (measurement). Invented by Louis-Charles Malassez.'],
+            ['Counting Chamber Types', 'Ordinary Neubauer, Improved Neubauer (highlighted), Levy\'s, Fuch\'s Rosenthal.'],
+            ['Slide & Coverslip', 'Thick glass, 2 ruled areas separated by H-shaped trough, 2 raised shoulders (ridges), coated with shining metal or rhodium. Coverslip thickness: 0.3, 0.4, 0.5 mm; size: 16×22 mm or 22×23 mm.'],
+            ['Grid Geometry', 'Whole grid: 3 mm × 3 mm = 9 mm²; Depth = 0.1 mm. Divided into 9 big squares (1×1 mm each). Four corner squares -> 16 smaller squares each. Central square -> 25 medium squares (separated by triple lines), each divided into 16 tiny squares.'],
+            ['Which Squares to Count', '5 big squares (1–5) for large cells (fungi). 5 medium squares (A–E in central square) for small cells (bacteria). Load 10 µL well-mixed suspension.'],
+            ['L-Shape Counting Rule', 'INCLUDE cells touching top & left middle lines. EXCLUDE cells touching bottom & right middle lines (avoids double-counting).']
+          ]
+        },
+        {
+          heading: 'Formulas & Spectrophotometer Concepts',
+          headers: ['Topic', 'Formula / Exact Definition'],
+          rows: [
+            ['Hemocytometer (Slide 17)', '(A + B + C + D + E) × 50,000 cells/mL   (Slide also prints: ave. no. of cells (A–E) / 0.001 mm³ = x / 1000 mm³ — see Trap Note below).'],
+            ['Dilution Plate Method', 'CFU/mL = (No. of colonies × Total dilution factor) / Volume of culture plated in mL. Valid plate range: 30–300 colonies (statistically significant).'],
+            ['Pour vs. Spread Plate', 'Pour plate: 1.0 or 0.1 mL in empty plate + melted agar + swirl -> colonies grow IN and ON agar. Spread plate: 0.1 mL on solid medium + spread evenly -> colonies grow ONLY on surface.'],
+            ['Spectrophotometer Terms', 'Transmittance (%T): fraction/percentage of light reaching detector. Absorbance (A): light absorbed/scattered. Optical Density (OD): synonymous with absorbance; OD600 = absorbance at 600 nm.'],
+            ['Spectrophotometer Key Steps', '1. Grow pure bacterial culture -> 2. Prepare suspension in saline or broth -> 3. Measure absorbance (OD) -> 4. Adjust concentration to match target OD.']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>Important Formula Discrepancy (Slide 17):</strong> Each central medium square (A–E) measures 0.2 × 0.2 × 0.1 mm = <strong>0.004 mm³</strong>, so 5 squares = 0.02 mm³, and 1000 mm³ / 0.02 mm³ = <strong>50,000</strong>. That confirms <code>(A+B+C+D+E) × 50,000</code> is mathematically exact! The second ratio printed on Slide 17 uses <code>0.001 mm³</code> instead of <code>0.004 mm³</code>, which produces a value 4× larger. Use <code>(A+B+C+D+E) × 50,000</code> unless your instructor says otherwise.',
+        '<strong>6 Reasons to Know Bacterial Concentration (Slide 2):</strong> (1) Standardization of experiments, (2) Assessment of virulence, (3) Inoculation accuracy, (4) Growth and survival studies, (5) Quality control in bioproducts, (6) Detection and diagnosis.',
+        '<strong>External Links Note:</strong> Slide 25 lists 4 external YouTube tutorial links; this reviewer covers only the slide content itself.'
+      ],
+      quickCheck: [
+        {
+          q: 'You count 24, 18, 22, 20, and 16 bacterial cells in zones A–E of a hemocytometer. Using (A+B+C+D+E) × 50,000, what is the concentration?',
+          options: ['5.0 × 10⁵ cells/mL', '5.0 × 10⁶ cells/mL', '1.0 × 10⁶ cells/mL', '2.5 × 10⁶ cells/mL'],
+          answer: 1,
+          exp: 'Sum = 24 + 18 + 22 + 20 + 16 = 100 cells. Concentration = 100 × 50,000 = 5,000,000 = 5.0 × 10⁶ cells/mL.'
+        },
+        {
+          q: 'A spread plate inoculated with 0.1 mL of a 1:10,000 dilution yields 145 colonies. What is the CFU/mL?',
+          options: ['1.45 × 10⁶ CFU/mL', '1.45 × 10⁷ CFU/mL', '1.45 × 10⁵ CFU/mL', '1.45 × 10⁸ CFU/mL'],
+          answer: 1,
+          exp: 'CFU/mL = (145 × 10,000) / 0.1 = 1,450,000 / 0.1 = 14,500,000 = 1.45 × 10⁷ CFU/mL.'
+        },
+        {
+          q: 'Under the L-shape counting rule, which boundary lines are EXCLUDED to prevent double-counting?',
+          options: ['Top and left lines', 'Top and right lines', 'Bottom and right lines', 'Bottom and left lines'],
+          answer: 2,
+          exp: 'Slide 15–16: Include cells touching top and left lines; exclude cells touching bottom and right lines.'
+        }
+      ]
+    },
+    {
+      id: 'ex5',
+      code: 'Ex. 5',
+      title: 'Inoculations with Plant Pathogenic Bacteria',
+      subtitle: 'Typical vs. atypical symptoms, entry points & 6 inoculation techniques',
+      sections: [
+        {
+          heading: 'Core Concepts & Pretreatment',
+          headers: ['Concept', 'Exact Details from Handout (Ex.5_PPAT115.pdf)'],
+          rows: [
+            ['Typical Symptoms', 'When the exact same alterations occur on an artificially inoculated plant as appear in nature.'],
+            ['Atypical Symptoms (Hypersensitivity)', 'Rapid necrosis forming at or immediately around the inoculation site, appearing earlier than typical symptoms and of a dry nature. Considered a plant defense reaction (hypersensitivity); can also result if the inoculation method is wrong.'],
+            ['How Bacteria Penetrate', 'Unlike many fungi, bacteria do NOT secrete substances that dissolve the cuticle. They enter through wounds and/or natural openings (stomata, lenticels, hydathodes; unusually through flower or stigma).'],
+            ['Plant Pretreatment', 'Soft rot: potato, carrot, or cabbage pieces. Leaf spots: young, well-growing plants kept in a humid, half-shaded place under a bell jar or moist chamber (lined with moist filter paper) for 24 hrs before inoculation so stomata are OPEN.'],
+            ['Inoculum Prep & Control', 'Use a 24–48 hr old slant agar culture washed with sterile water and adjusted to target concentration. Always include a control check inoculated with sterile distilled water. Observe daily; symptoms usually require 3–14 days.']
+          ]
+        },
+        {
+          heading: 'The 6 Inoculation Methods',
+          headers: ['Method', 'Inoculum & Technique', 'Target Disease / Crop'],
+          rows: [
+            ['1. Spray Method', '~10⁷–10⁸ cells/mL. Spray both leaf surfaces with low-pressure sprayer (DeVilbiss atomizer). Moist chamber 24–48 hrs. Best resembles natural conditions; avoids atypical symptoms because only a few cells enter stomata.', 'Leaf spot diseases'],
+            ['2. Stab Inoculation (Pricking)', '>10⁸ cells/mL. Place drops along stem and jab repeatedly with sterile needle; OR place 1 drop in leaf axil (~3rd mature leaf from top) and insert needle 1–2 cm into stem center (do not go through opposite side). Moist chamber 24–48 hrs.', 'Stem pathogens; also soft rot diseases'],
+            ['3. Slit Inoculation', 'Make a tangential incision on tomato stem with razor blade -> apply drops of inoculum into fresh cut -> close and bind with masking tape.', 'Tomato stem (e.g., wilt)'],
+            ['4. Syringe Inoculation (Injection)', 'Inject ~0.5 mL of inoculum into cortical tissue of stem or storage tissue (potato, carrot) at several places.', 'Stem cortical or storage tissues'],
+            ['5. Swab Inoculation', 'Swab freshly cut carrot/potato discs (1 cm thick) or longitudinal carrot surface using sterile cotton swab dipped in inoculum -> Petri plate lined with moist absorbent paper at room temp.', 'Soft rot on potato / carrot'],
+            ['6. Cut Inoculations (4 variants)', '(a) Leaf blights: clip leaf tips w/ sterilized scissors dipped in inoculum (cassava bacterial blight, rice BLB). (b) Wilt petioles: break off young petioles w/ sterile scalpel & apply inoculum. (c) Root cutting: cut roots back to 1–2 cm, soak in inoculum >=1 hr, then plant. (d) Root wounding in soil: cut soil ~2 cm from stem sides w/ scalpel & pour 20 mL inoculum (>10⁸ cells/mL).', 'Leaf blights & vascular wilts']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>File Label Note:</strong> Your scanned handout (<code>Ex.5_PPAT115.pdf</code>, manual pages 12–14) is printed as "Exercise No. 4" at the top, even though it serves as Exercise 5 in your course sequence.',
+        '<strong>Why Spray Method avoids atypical symptoms:</strong> Because only a few bacterial cells penetrate the intercellular spaces through stomata, closely mimicking natural infection.',
+        '<strong>Stab Inoculation Trap:</strong> Insert the needle <strong>1–2 cm</strong> into the center of the stem at the leaf axil of about the <strong>3rd mature leaf from the top</strong>, and <em>do not go through the opposite side</em>.'
+      ],
+      quickCheck: [
+        {
+          q: 'Why are leaf-spot test plants placed in a humid, half-shaded bell jar for 24 hours before spray inoculation?',
+          options: ['To dissolve the leaf cuticle', 'To keep the stomata open during inoculation', 'To induce hypersensitivity', 'To dry out the leaf surface'],
+          answer: 1,
+          exp: 'Bacteria enter intercellular spaces through stomata, so high humidity for 24 hrs ensures the stomata are open.'
+        },
+        {
+          q: 'Which inoculation method uses sterilized scissors dipped in inoculum to clip leaf tips (e.g., for bacterial leaf blight of rice)?',
+          options: ['Slit inoculation', 'Swab inoculation', 'Cut inoculation', 'Stab inoculation'],
+          answer: 2,
+          exp: 'Cut inoculation for leaf blights uses sterilized scissors dipped in inoculum to cut leaf tips (cassava bacterial blight or rice BLB).'
+        },
+        {
+          q: 'What characterizes an atypical symptom (hypersensitive reaction) compared to a typical symptom?',
+          options: ['Slow wet rotting after 14 days', 'Rapid, dry necrosis at/around the inoculation site appearing earlier than typical symptoms', 'Identical alterations to those seen in nature', 'Yellowish halos appearing only on monocots'],
+          answer: 1,
+          exp: 'Atypical symptoms are rapid, dry necrosis at or around the inoculation site appearing earlier than typical symptoms, representing plant defense (hypersensitivity).'
+        }
+      ]
+    },
+    {
+      id: 'ex6',
+      code: 'Ex. 6',
+      title: 'Maintenance & Preservation of Cultures',
+      subtitle: 'Lyophilization & 5 laboratory preservation methods',
+      sections: [
+        {
+          heading: 'Viability Facts & Objectives of Preservation',
+          headers: ['Key Fact / Objective', 'Details from Slides'],
+          rows: [
+            ['Genus Viability Contrast', 'Pseudomonads generally keep viability for many months without transfer. Xanthomonads die in 1–2 weeks on common media.'],
+            ['4 Objectives of Preservation', '1. Reduce metabolic rate as low as possible while maintaining viability; 2. High recovery/survival rate; 3. Restrict genetic change (mutation); 4. Avoid contamination.'],
+            ['Best Method for Long-Term PPB', 'Freeze-drying (lyophilization) and cryogenic storage (though not all labs have these facilities).'],
+            ['Lyophilization', 'Removes water/solvents from a frozen product via sublimation (frozen liquid -> gas directly without liquid phase). Advantages: less storage space, low cost, no sub-culturing, no contamination, genetic stability, easy transport, also used for sera/toxins/enzymes. Only disadvantage: not all microorganisms can withstand the rigor of the process.']
+          ]
+        },
+        {
+          heading: 'Comparison of the 5 Preservation Methods',
+          headers: ['Method', 'Procedure / Storage Condition', 'Pros, Cons & Lifespan'],
+          rows: [
+            ['1. Periodic Subculture', 'Traditional transfer from old stock to fresh medium. Factors: nature of organism, medium composition & pH, aeration & storage temp, hydration.', 'Drawbacks: variant selection likely, high contamination & mislabeling risk, greater risk of culture loss.'],
+            ['2. Mineral Oil / Oil-Overlay', 'Pour sterile high-grade mineral oil (~1/2" above slant; oil sterilized at 121°C for >=30 min) over 48-hr stab/streak culture on chalk agar; store upright at room temp (preferably 20°C; improved at 4°C).', 'Limits O2 (slows metabolism/growth) & prevents drying. Simple, cost-effective, mainly anaerobic microbes. Lifespan: Azotobacter/Mycobacterium 7–10 yrs; Bacillus 8–12 yrs; overall 10–15 yrs.'],
+            ['3. Preservation in Sterile Soil', 'Inoculate 1 mL microbial suspension into autoclaved soil -> incubate room temp 5–10 days -> store bottles in refrigerator.', 'Survives 20+ years. Useful for fungi (Fusarium, Rhizopus, Alternaria, Penicillium, Aspergillus), Streptomyces, and spore-forming bacteria (Bacillus, Clostridium). Pros: low cost, room-temp storage, genetic stability.'],
+            ['4. Sterile Distilled Water', 'Suspend 2–3 loopfuls of 24–48 hr culture in 8–10 mL sterile distilled water (critical: pH adjusted to 7) in screw-capped tubes. Store at room temp or 4°C.', 'Good for Gram-negative rods like Pseudomonads. Cons: slow growth may continue (no genetic stability expected); liquid storage -> contamination often a problem.'],
+            ['5. Glycerol Solution', 'Prepare 60% glycerol (6 mL sterile glycerol + 4 mL sterile dH2O). Transfer loopful of 24–48 hr culture into 1 mL of 60% glycerol -> mix -> tightly cap -> freeze at -20°C or -80°C.', 'Uses 40–60% glycerol. Stabilizes frozen cells, prevents membrane damage. Stored stably at -80°C for many years.']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>Sublimation definition:</strong> In lyophilization, frozen water passes directly from solid/frozen state to gaseous state <em>without entering a liquid phase</em>.',
+        '<strong>Critical pH for Distilled Water Storage:</strong> It is critical that the sterile distilled water pH is adjusted to <strong>7</strong>.',
+        '<strong>Evaluation step (Slide 21):</strong> After 1–2 months of storage, streak a loopful onto fresh agar medium and observe for growth after <strong>24–48 hours</strong>.'
+      ],
+      quickCheck: [
+        {
+          q: 'Which group of plant pathogenic bacteria dies within one or two weeks on common media?',
+          options: ['Pseudomonads', 'Xanthomonads', 'Bacillus species', 'Azotobacter species'],
+          answer: 1,
+          exp: 'Slide 2 contrasts Pseudomonads (viable for many months without transfer) with Xanthomonads (die in 1–2 weeks on common media).'
+        },
+        {
+          q: 'How do you prepare 10 mL of the 60% glycerol solution specified in the Exercise 6 procedure?',
+          options: ['4 mL sterile glycerol + 6 mL sterile distilled water', '6 mL sterile glycerol + 4 mL sterile distilled water', '5 mL sterile glycerol + 5 mL sterile distilled water', '8 mL sterile glycerol + 2 mL sterile distilled water'],
+          answer: 1,
+          exp: 'Slide 19: Mix 6 mL sterile glycerol with 4 mL sterile distilled water (6 / 10 = 60%).'
+        },
+        {
+          q: 'What is the ONLY disadvantage of lyophilization noted in Exercise 6?',
+          options: ['High risk of mislabeling', 'Requires frequent sub-culturing', 'Not all microorganisms can withstand the rigor of the process', 'Cannot be used for enzymes or toxins'],
+          answer: 2,
+          exp: 'Slide 7 states the only disadvantage is that not all microorganisms can withstand the rigor of the lyophilization process.'
+        }
+      ]
+    },
+    {
+      id: 'ex7',
+      code: 'Ex. 7',
+      title: 'Cell Morphology & Staining Methods',
+      subtitle: 'Gram stain, 3% KOH test, Lipid (PHB), Capsular & Spore staining',
+      sections: [
+        {
+          heading: 'Staining Methods, Reagents & Color Results',
+          headers: ['Method', 'Reagents & Key Timings', 'Result Interpretation'],
+          rows: [
+            ['1. Gram Staining (Differential)', 'Primary: Ammonium oxalate crystal violet (1 min; wash <=2 sec) -> Mordant: Gram iodine / modified Lugol\'s (1 min; wash & blot) -> Decolorizer: 95% ethyl alcohol (30 sec; blot) -> Counterstain: Safranin O (10 sec; wash). Examine under OIO.', 'Gram-positive: purple to blue-black. Gram-negative: red.'],
+            ['2. 3% KOH Test (No staining)', '2 drops of 3% (w/v) KOH + bacterial cells mixed rapidly in circular pattern with flat side of wooden toothpick. After 5–8 sec, lift toothpick; positive if stringing occurs within 15 sec.', 'Gram-negative: viscous + forms mucoid thread/string (e.g., E. coli). Gram-positive: no stringing, disperses in drop.'],
+            ['3. Lipid Granules (PHB) Stain', 'Flood with Sudan Black B (3% in 70% alcohol) for 15 min (replenish as it dries) -> drain & blot/air-dry -> rinse & blot -> Counterstain: 0.5% aqueous safranin or dilute carbol fuchsin (5–10 sec) -> rinse, blot, view under OIO.', 'Lipid inclusions (poly-β-hydroxybutyrate): blue-black or blue-gray. Rest of cell: light pink. Prominent in old aerobic Gram-negative cells on high C/N media (TCA or SPA).'],
+            ['4a. Capsular Stain (Anthony\'s Method)', 'Air-dry smear (NO heat fixing!). Stain 7 min in crystal violet (85% dye, 1 g/100 mL DW) -> wash with 20% aqueous CuSO4·5H2O (decolorizer + counterstain) -> blot dry -> OIO.', 'Slide 14: cell = violet, background = light violet, capsule = faint blue halo. Slide 15: capsule = blue-violet or colorless, cells = dark blue.'],
+            ['4b. Capsular Stain (India Ink Method)', 'Mix inoculum in drop of India ink (acidic/negative stain) -> air dry (NO heat fixing — shrinks/distorts capsule!) -> flood with crystal violet (basic/positive stain) for 30 sec -> tilt to drain -> air dry -> 100× OIO.', 'Background: darker or black. Bacterial cell: violet. Capsule: clear halo.'],
+            ['5. Spore Staining (Bartholomew & Mittwer\'s "cold" method)', 'Air-dry & heat-fix smear -> stain 10 min with malachite green (do not allow drying; cold method = no heat) -> rinse tap water ~10 sec -> counterstain 15 sec in safranin -> rinse, blot, dry -> OIO.', 'Endospores: green. Rest of the cell (vegetative cell): red.']
+          ]
+        },
+        {
+          heading: '4 Factors for Success in Gram Staining (Slide 9)',
+          headers: ['Factor', 'Requirement & Reason'],
+          rows: [
+            ['a) Fresh Reagents', 'Preferably < 1 year old, especially Iodine solution — store in brown bottle or in the dark, or it decolorizes and loses potency.'],
+            ['b) Young Culture', 'Freshly grown (~24-hour old), ideally at exponential phase. Old cultures at stationary phase may give a Gram-variable reaction.'],
+            ['c) Controls', 'Use known Gram-positive and known Gram-negative isolates to verify reagents are working properly.'],
+            ['d) Thin Smear', 'Well-prepared without clumping; thinly made smears allow individual cells to be seen separately.']
+          ]
+        }
+      ],
+      trap: [
+        '<strong>NO Heat Fixing in Capsular Staining!</strong> Both Anthony\'s and India Ink methods explicitly forbid heat fixing because heat causes cell shrinkage that distorts the gelatinous bacterial capsule.',
+        '<strong>KOH Test Reversal Trap:</strong> A <em>positive</em> KOH stringing reaction (mucoid thread within 15 sec) means <strong>Gram-NEGATIVE</strong> bacteria — NOT Gram-positive!',
+        '<strong>Slide Quirks Flagged:</strong> (1) Slide 18 (Spore staining) includes a stray copy-pasted bullet about India ink from Slide 16. (2) Slide 19\'s diagram shows steaming malachite green for 5 min, while the text describes Bartholomew & Mittwer\'s "cold" method (10 min malachite green without heat). (3) Slide 14 vs. 15 give slightly different color phrasing for Anthony\'s method (both are included above).'
+      ],
+      quickCheck: [
+        {
+          q: 'In the 3% KOH test, a bacterial isolate forms a viscous mucoid string within 10 seconds when lifted with a toothpick. What is its Gram reaction?',
+          options: ['Gram-positive', 'Gram-negative', 'Gram-variable', 'Acid-fast'],
+          answer: 1,
+          exp: 'Gram-negative bacteria increase drop viscosity and form a mucoid thread in 3% KOH within 15 seconds; Gram-positive bacteria show no stringing.'
+        },
+        {
+          q: 'Why must you NOT heat-fix the smear during capsular staining?',
+          options: ['Heat destroys the glass slide', 'Heat causes cell shrinkage that can distort the bacterial capsule', 'Crystal violet will not bind without water', 'Heat evaporates the immersion oil'],
+          answer: 1,
+          exp: 'Slide 17 explicitly warns not to heat-fix because it may result in cell shrinkage that distorts the bacterial capsule.'
+        },
+        {
+          q: 'What color do PHB lipid inclusions stain when using Sudan Black B and a safranin counterstain?',
+          options: ['Green inside a red cell', 'Clear halo on a black background', 'Blue-black or blue-gray inside a light pink cell', 'Purple inside a colorless cell'],
+          answer: 2,
+          exp: 'Slide 12: Lipid inclusions stain blue-black or blue-gray, while the rest of the cell stains light pink.'
+        }
+      ]
+    }
+  ];
+
+  /* =========================================================================
+     2. DRILL BANKS (Compact & Balanced across all 7 Exercises)
+     ========================================================================= */
+
+  const MCQ_BANK = [
+    // Ex 1
+    { id: 'm1', ex: 'Ex. 1', diff: 'Recall', q: 'Which bacterial genus is the causal organism of bacterial crown gall of rose plants?', options: ['Erwinia tracheiphila', 'Agrobacterium tumefaciens', 'Ralstonia solanacearum', 'Xanthomonas oryzae'], answer: 1, exp: 'Exercise 1 Slide 8 identifies Agrobacterium tumefaciens as the causal organism of bacterial crown gall of rose plants.' },
+    { id: 'm2', ex: 'Ex. 1', diff: 'Understanding', q: 'A tomato plant shows sudden wilting, excessive adventitious roots, browned inner stem vascular tissues, and whitish ooze in clear water. Which pathogen is most likely involved?', options: ['Pectobacterium carotovorum pv. carotovorum', 'Agrobacterium tumefaciens', 'Ralstonia solanacearum', 'Enterobacter aerogenes'], answer: 2, exp: 'Exercise 1 Slides 6 & 13 list sudden wilting, excessive adventitious roots, vascular browning, and whitish ooze in tomato as classic signs of Ralstonia solanacearum.' },
+    { id: 'm3', ex: 'Ex. 1', diff: 'Recall', q: 'Which symptom combination best describes bacterial soft rots?', options: ['Dry angular spots with yellow halos', 'Rough, hard, woody galls solid throughout', 'Water-soaked, cream-colored, slimy, mushy tissue with a repulsive odor', 'One-sided wilting without odor'], answer: 2, exp: 'Slide 5 characterizes bacterial soft rots as water-soaked, cream-colored, slimy, mushy masses of disorganized plant cells and bacteria that almost always emit a repulsive odor.' },
+
+    // Ex 2
+    { id: 'm4', ex: 'Ex. 2', diff: 'Recall', q: 'At approximately what temperatures does solid agar melt and liquid agar solidify?', options: ['Melts at 42°C; solidifies at 100°C', 'Melts at 100°C; solidifies at 42°C', 'Melts at 60°C; solidifies at 20°C', 'Melts at 121°C; solidifies at 55°C'], answer: 1, exp: 'Exercise 2 Slide 4 states that solid agar melts at about 100°C and liquid agar solidifies at about 42°C.' },
+    { id: 'm5', ex: 'Ex. 2', diff: 'Application', q: 'You need to isolate Xanthomonas oryzae pv. oryzae from rice. Which medium from Exercise 2 is formulated specifically for this pathogen?', options: ['King\'s Medium B', 'YDC Medium', 'Wakimoto\'s Semi-Synthetic Medium', 'Mannitol Salt Agar'], answer: 2, exp: 'Slide 11 specifies Wakimoto\'s Semi-Synthetic Medium for Xanthomonas oryzae pv. oryzae.' },
+    { id: 'm6', ex: 'Ex. 2', diff: 'Application', q: 'How should heat-unstable compounds (such as enzymes or vitamins) be sterilized before adding them to autoclaved culture media?', options: ['Dry hot oven at 180°C for 1 hour', 'Autoclaving at 15 psi for 30 minutes', 'Filtration through a bacterial-proof filter (Millipore / 0.22 µm)', 'Boiling in a saucepan for 10 minutes'], answer: 2, exp: 'Slides 13 & 16 state that heat-unstable compounds must be sterilized by filtration through a bacterial-proof (Millipore) filter.' },
+
+    // Ex 3
+    { id: 'm7', ex: 'Ex. 3', diff: 'Understanding', q: 'Aside from isolating a bacterium, what extra advantage does the serial dilution pour plate method using sterile water or broth blanks provide?', options: ['It eliminates the need for incubation', 'It enables determining the quantity of microorganisms per mL or g of sample', 'It works only for fungi', 'It prevents colonies from growing inside the agar'], answer: 1, exp: 'Exercise 3 Slide 7 states that besides isolation, serial dilution pour plating with water/broth blanks allows determining the quantity of microorganisms per mL/g of sample.' },
+    { id: 'm8', ex: 'Ex. 3', diff: 'Application', q: 'When isolating bacteria from a localized necrotic leaf lesion, what size sections should be cut and from where?', options: ['1 cm² sections from the dead center of the lesion', '2–3 mm² sections from the margin of actively growing lesions', '5 cm strips from healthy green tissue only', 'Whole leaves submerged in 95% alcohol'], answer: 1, exp: 'Slide 10 Step 2 specifies cutting 2–3 mm² sections from the margin of actively growing lesions.' },
+    { id: 'm9', ex: 'Ex. 3', diff: 'Recall', q: 'In the serial dilution pour plate method, to what approximate temperature must melted agar be cooled before pouring onto the bacterial dilution?', options: ['~100°C', '~70°C', '~45°C', '~20°C'], answer: 2, exp: 'Slides 6 & 7 specify melted agar cooled to ~45°C (still liquid, yet cool enough not to kill the bacteria).' },
+
+    // Ex 4
+    { id: 'm10', ex: 'Ex. 4', diff: 'Recall', q: 'Who invented the hemocytometer?', options: ['Robert Koch', 'Louis-Charles Malassez', 'Hans Christian Gram', 'Karl Neubauer'], answer: 1, exp: 'Exercise 4 Slide 7 credits Louis-Charles Malassez as the inventor of the hemocytometer.' },
+    { id: 'm11', ex: 'Ex. 4', diff: 'Application', q: 'A bacterial suspension is diluted to 1:100,000 (10⁵), and 1.0 mL is plated by the pour plate method, yielding 85 colonies. What is the concentration in CFU/mL?', options: ['8.5 × 10⁵ CFU/mL', '8.5 × 10⁶ CFU/mL', '8.5 × 10⁷ CFU/mL', '8.5 × 10⁴ CFU/mL'], answer: 1, exp: 'CFU/mL = (85 × 100,000) / 1.0 = 8,500,000 = 8.5 × 10⁶ CFU/mL.' },
+    { id: 'm12', ex: 'Ex. 4', diff: 'Understanding', q: 'As a bacterial suspension becomes more turbid in a spectrophotometer, what happens to light absorption and transmission?', options: ['Absorbs less light and transmits more light', 'Absorbs more light and transmits less light', 'Both absorption and transmission increase', 'Optical density decreases'], answer: 1, exp: 'Slide 21 states: the more turbid a bacterial suspension, the more light it absorbs and the less light it transmits.' },
+
+    // Ex 5
+    { id: 'm13', ex: 'Ex. 5', diff: 'Understanding', q: 'Why do phytopathogenic bacteria require wounds or natural openings to enter host plants?', options: ['They are too large to pass through the soil', 'Unlike many fungi, they do not secrete substances that dissolve the cuticle', 'They can only survive inside dry necrotic cells', 'Stomata secrete nutrients that dissolve their cell walls'], answer: 1, exp: 'Ex.5_PPAT115 page 1 explains that unlike many phytopathogenic fungi, phytopathogenic bacteria do not secrete substances that dissolve the cuticle.' },
+    { id: 'm14', ex: 'Ex. 5', diff: 'Application', q: 'Which inoculation method uses a DeVilbiss atomizer at ~10⁷–10⁸ cells/mL and best resembles natural infection conditions?', options: ['Syringe inoculation', 'Spray method', 'Slit inoculation', 'Swab inoculation'], answer: 1, exp: 'Page 2 states that spraying both leaf surfaces with a low-pressured DeVilbiss atomizer (~10⁷–10⁸ cells/mL) best resembles natural conditions for leaf spot diseases.' },
+    { id: 'm15', ex: 'Ex. 5', diff: 'Recall', q: 'In the swab inoculation method for soft rot, how thick should the freshly cut carrot or potato discs be?', options: ['2–3 mm thick', '1 cm thick', '3 cm thick', '5 mm thick'], answer: 1, exp: 'Page 2 (Method 5) specifies freshly cut carrot or potato discs 1 cm thick (or carrot cut longitudinally).' },
+
+    // Ex 6
+    { id: 'm16', ex: 'Ex. 6', diff: 'Understanding', q: 'How does the mineral oil-overlay method help preserve bacterial slant cultures?', options: ['It freezes cells instantly at -80°C', 'It limits oxygen access (reducing metabolism/growth) and prevents cell drying', 'It removes water by sublimation', 'It promotes rapid continuous division'], answer: 1, exp: 'Exercise 6 Slide 12 states that sterile mineral oil limits oxygen access (reducing metabolism and growth) and prevents cell drying.' },
+    { id: 'm17', ex: 'Ex. 6', diff: 'Recall', q: 'Preservation in sterile soil is particularly useful for which group of bacteria?', options: ['Xanthomonads', 'Spore-forming bacteria such as Bacillus and Clostridium', 'Strict psychrophiles only', 'Non-culturable mollicutes'], answer: 1, exp: 'Slide 14 specifies sterile soil is particularly useful for fungi (Fusarium, Rhizopus, Alternaria, Penicillium, Aspergillus), Streptomyces, and spore-forming bacteria (Bacillus, Clostridium).' },
+    { id: 'm18', ex: 'Ex. 6', diff: 'Understanding', q: 'What is the main role of 40–60% glycerol when freezing bacterial cultures at -20°C or -80°C?', options: ['It acts as a selective antibiotic', 'It stabilizes frozen bacteria and prevents damage to cell membranes', 'It raises the pH above 9.0', 'It dries the cells by sublimation'], answer: 1, exp: 'Slide 17 explains that glycerol stabilizes frozen bacteria, preventing damage to cell membranes and keeping cells alive.' },
+
+    // Ex 7
+    { id: 'm19', ex: 'Ex. 7', diff: 'Understanding', q: 'What can happen if you perform a Gram stain on an old bacterial culture in the stationary phase?', options: ['All cells dissolve immediately', 'It may give a Gram-variable reaction', 'It turns bright green', 'It forms a mucoid thread'], answer: 1, exp: 'Exercise 7 Slide 9(b) notes that cultures should be young (~24 hr old, exponential phase) because old cultures at stationary phase may give a Gram-variable reaction.' },
+    { id: 'm20', ex: 'Ex. 7', diff: 'Recall', q: 'In Anthony\'s method of capsular staining, what reagent serves as BOTH the decolorizing agent and the counterstain?', options: ['95% ethyl alcohol', '20% aqueous CuSO4 solution', 'India ink', '0.5% aqueous safranin'], answer: 1, exp: 'Slide 14 states Anthony\'s method uses crystal violet as primary stain and 20% CuSO4 solution as both decolorizing agent and counterstain.' },
+    { id: 'm21', ex: 'Ex. 7', diff: 'Recall', q: 'In Bartholomew and Mittwer\'s "cold" spore staining method, what colors do bacterial endospores and vegetative cells appear?', options: ['Spores violet; vegetative cells black', 'Spores green; rest of the cell red', 'Spores blue-black; rest of the cell light pink', 'Spores red; vegetative cells green'], answer: 1, exp: 'Slides 18–19: Malachite green stains endospores green, while safranin counterstains the rest of the cell red.' }
+  ];
+
+  const TF_BANK = [
+    // Ex 1
+    { id: 'tf1', ex: 'Ex. 1', diff: 'Recall', q: 'Older plants affected by bacterial wilt die immediately without showing one-sided wilting first.', answer: false, exp: 'False. Young plants die rapidly, whereas older plants first show wilting of youngest leaves or one-sided wilting before permanently wilting (Slide 6).' },
+    { id: 'tf2', ex: 'Ex. 1', diff: 'Recall', q: 'Unlike insect galls, bacterial crown galls caused by Agrobacterium tumefaciens are solid throughout.', answer: true, exp: 'True. Slide 8 explicitly notes that bacterial crown galls are solid throughout, unlike insect galls.' },
+    { id: 'tf3', ex: 'Ex. 1', diff: 'Understanding', q: 'In Exercise 1, when examining fleshy tissues or wilt-affected stems in water, you should observe the test tube against transmitted light for milky exudates.', answer: true, exp: 'True. Slide 13 instructs suspending the diseased tissue in clean water against transmitted light to see milky bacterial exudates.' },
+
+    // Ex 2
+    { id: 'tf4', ex: 'Ex. 2', diff: 'Recall', q: 'Nutrient Agar (NA) is classified as a synthetic (chemically-defined) culture medium.', answer: false, exp: 'False. Slide 5 lists Nutrient Agar as a non-synthetic or complex culture medium because beef extract and peptone are not precisely chemically defined.' },
+    { id: 'tf5', ex: 'Ex. 2', diff: 'Recall', q: 'Mannitol Salt Agar (MSA) contains 7.5% NaCl, which inhibits most human pathogens but allows Staphylococcus aureus to grow.', answer: true, exp: 'True. Slide 7 uses MSA (7.5% NaCl) as the classic example of selective media.' },
+    { id: 'tf6', ex: 'Ex. 2', diff: 'Application', q: 'When adjusting the pH of a large volume of culture medium (>3–4 L), you should add HCl or NaOH directly to the entire batch without titrating an aliquot first.', answer: false, exp: 'False. Slide 15 states that for large volumes (>3–4 L), a known aliquot is titrated first; direct adjustment is used for small volumes (up to 3 L).' },
+
+    // Ex 3
+    { id: 'tf7', ex: 'Ex. 3', diff: 'Understanding', q: 'Theoretically, a single isolated bacterial colony grown from separated cells represents a pure culture.', answer: true, exp: 'True. Exercise 3 Slide 4 states: "Theoretically, a colony (one kind of microbe) is a pure culture."' },
+    { id: 'tf8', ex: 'Ex. 3', diff: 'Recall', q: 'A pure culture can contain two or three different bacterial species as long as no fungi are present.', answer: false, exp: 'False. Slide 9 states a pure culture contains only a single strain or species.' },
+    { id: 'tf9', ex: 'Ex. 3', diff: 'Recall', q: 'During isolation of soft rot, wilt, gall, or canker pathogens (Slide 12), tissue pieces are surface-treated in 10% Clorox before rinsing in distilled water.', answer: true, exp: 'True. The Slide 12 workflow places cut infected pieces in 10% Clorox for different durations, then rinses in distilled water and blots on sterile paper towel.' },
+
+    // Ex 4
+    { id: 'tf10', ex: 'Ex. 4', diff: 'Recall', q: 'The depth of an Improved Neubauer hemocytometer chamber is 0.1 mm and its total ruled grid area is 9 mm².', answer: true, exp: 'True. Slides 10–11 state the grid is 3 mm × 3 mm (9 mm²) with a chamber depth of 0.1 mm.' },
+    { id: 'tf11', ex: 'Ex. 4', diff: 'Understanding', q: 'In the spread plate method, bacterial colonies grow both inside and on the surface of the solidified agar medium.', answer: false, exp: 'False. Slide 19 shows colonies grow ONLY on the surface in the spread plate method; they grow IN and ON the medium in the pour plate method.' },
+    { id: 'tf12', ex: 'Ex. 4', diff: 'Recall', q: 'A plate with 30 to 300 colonies is selected in the dilution plate method because this range is considered statistically significant.', answer: true, exp: 'True. Slide 20 states that 30–300 colonies is chosen because this range is considered statistically significant.' },
+
+    // Ex 5
+    { id: 'tf13', ex: 'Ex. 5', diff: 'Understanding', q: 'An atypical symptom (hypersensitive reaction) can occur if the inoculation method used is wrong.', answer: true, exp: 'True. Ex.5_PPAT115 page 1 explicitly states: "Atypical symptom could result if method of inoculation is wrong."' },
+    { id: 'tf14', ex: 'Ex. 5', diff: 'Recall', q: 'For all artificial inoculation methods in Exercise 5, control plants should be inoculated with sterile distilled water.', answer: true, exp: 'True. Page 3 states: "In all of the above mentioned inoculations, provide a check by inoculating control plants with sterile distilled water."' },
+    { id: 'tf15', ex: 'Ex. 5', diff: 'Recall', q: 'In the root-cutting inoculation method for wilt diseases, plants should be kept in the bacterial suspension for at least 24 hours before planting in soil.', answer: false, exp: 'False. Page 2 specifies cutting roots back to 1–2 cm and keeping plants in the inoculum for at least 1 hour before planting in soil.' },
+
+    // Ex 6
+    { id: 'tf16', ex: 'Ex. 6', diff: 'Recall', q: 'Pseudomonads typically die within one to two weeks on common media without transfer.', answer: false, exp: 'False. Slide 2 states Pseudomonads keep viability for many months without transfer; it is Xanthomonads that die in 1–2 weeks.' },
+    { id: 'tf17', ex: 'Ex. 6', diff: 'Understanding', q: 'Genetic stability is NOT expected when storing bacteria in sterile distilled water because slow growth may continue.', answer: true, exp: 'True. Slide 16 notes that because slow growth may continue in sterile distilled water, genetic stability would not be expected.' },
+    { id: 'tf18', ex: 'Ex. 6', diff: 'Recall', q: 'In the Exercise 6 oil-overlay procedure, mineral oil is sterilized in small volumes in Erlenmeyer flasks at 121°C for at least 30 minutes.', answer: true, exp: 'True. Slide 20 specifies sterilizing high-grade mineral oil in small volumes in Erlenmeyer flasks at 121°C for at least 30 min.' },
+
+    // Ex 7
+    { id: 'tf19', ex: 'Ex. 7', diff: 'Recall', q: 'Gram iodine solution should be stored in a brown-colored bottle or kept in the dark to prevent decolorization and loss of potency.', answer: true, exp: 'True. Exercise 7 Slide 9(a) stresses storing iodine in a brown bottle or in the dark.' },
+    { id: 'tf20', ex: 'Ex. 7', diff: 'Recall', q: 'Capsules are indispensable structural elements present in all plant pathogenic bacteria regardless of culture conditions.', answer: false, exp: 'False. Slide 13 states capsules are NOT indispensable structural elements and their occurrence is subject to cultural conditions.' },
+    { id: 'tf21', ex: 'Ex. 7', diff: 'Recall', q: 'Poly-β-hydroxybutyrate (PHB) lipid granules are most prominent in old culture cells grown on media with a high C/N ratio such as TCA or SPA.', answer: true, exp: 'True. Slide 11 notes PHB accumulates in old culture cells and is most prominent on high C/N ratio media like TCA or SPA.' }
+  ];
+
+  const ID_BANK = [
+    // Ex 1
+    { id: 'id1', ex: 'Ex. 1', diff: 'Recall', q: 'What was the former scientific name of Ralstonia solanacearum?', answer: 'Pseudomonas solanacearum', exp: 'Exercise 1 Slide 6 notes Ralstonia solanacearum was formerly Pseudomonas solanacearum.' },
+    { id: 'id2', ex: 'Ex. 1', diff: 'Recall', q: 'Name the two genera that serve as the causal organisms of most bacterial leaf spots.', answer: 'Pseudomonas and Xanthomonas', exp: 'Slide 7 identifies Pseudomonas or Xanthomonas as the causal organism of most leaf spots.' },
+    { id: 'id3', ex: 'Ex. 1', diff: 'Recall', q: 'What counterstain is applied for 10 seconds in the Gram staining procedure?', answer: 'Safranin (Safranin O)', exp: 'Slide 15 Step 2f uses safranin for 10 seconds as the counterstain.' },
+
+    // Ex 2
+    { id: 'id4', ex: 'Ex. 2', diff: 'Recall', q: 'Name the differential medium on which Escherichia coli exhibits a greenish metallic sheen.', answer: 'Eosin Methylene Blue Agar (EMBA)', exp: 'Exercise 2 Slide 8: On EMBA, E. coli shows greenish metallic sheen, E. aerogenes is pink/buff with darker centers, and P. aeruginosa is colorless.' },
+    { id: 'id5', ex: 'Ex. 2', diff: 'Recall', q: 'Which culture medium is the usual medium for storing bacteria for a longer period of time and requires finely ground CaCO3?', answer: 'Yeast extract-Dextrose-CaCO3 (YDC) medium', exp: 'Slide 13 identifies YDC as the usual medium for longer bacterial storage; CaCO3 must be finely ground so it does not precipitate quickly.' },
+    { id: 'id6', ex: 'Ex. 2', diff: 'Recall', q: 'How many grams of dehydrated Nutrient Agar (NA) powder are dissolved in 1 liter of distilled water?', answer: '23 grams', exp: 'Slide 18 Note: If dehydrated NA is available, use 23 grams of NA powder per 1 liter distilled water.' },
+
+    // Ex 3
+    { id: 'id7', ex: 'Ex. 3', diff: 'Recall', q: 'What term refers to a mound of cells grown from separated microbial cells on a nutrient medium, theoretically representing a pure culture?', answer: 'Colony', exp: 'Exercise 3 Slide 4 defines a colony as a mound of cells from separated cells, theoretically a pure culture.' },
+    { id: 'id8', ex: 'Ex. 3', diff: 'Recall', q: 'Which isolation technique involves spreading a loopful of sample over the surface of a medium in a pattern that gradually thins out the sample?', answer: 'Streak plate method', exp: 'Slide 5 defines the streak plate method as spreading a loopful over agar in a thinning pattern.' },
+    { id: 'id9', ex: 'Ex. 3', diff: 'Recall', q: 'Which step of the Five I\'s involves observing characteristics to gather data?', answer: 'Inspection', exp: 'Slide 3: Inspection = observation of characteristics (gather data).' },
+
+    // Ex 4
+    { id: 'id10', ex: 'Ex. 4', diff: 'Recall', q: 'What metal coats the lining of a Neubauer hemocytometer slide?', answer: 'Shining metal or rhodium', exp: 'Exercise 4 Slide 9 states the lining is coated by shining metal or rhodium.' },
+    { id: 'id11', ex: 'Ex. 4', diff: 'Recall', q: 'What does the notation "OD600" mean in spectrophotometry?', answer: 'Optical density (absorbance) measured at a wavelength of 600 nanometers', exp: 'Slide 22 explains OD600 refers to optical density (absorbance) at a wavelength of 600 nm.' },
+    { id: 'id12', ex: 'Ex. 4', diff: 'Application', q: 'If zones A–E of a hemocytometer yield 12, 15, 11, 14, and 13 bacterial cells respectively, what is the concentration in cells/mL using (A+B+C+D+E) × 50,000?', answer: '3,250,000 cells/mL (3.25 × 10⁶ cells/mL)', exp: 'Sum = 12 + 15 + 11 + 14 + 13 = 65 cells. 65 × 50,000 = 3,250,000 cells/mL.' },
+
+    // Ex 5
+    { id: 'id13', ex: 'Ex. 5', diff: 'Recall', q: 'What plant defense reaction produces rapid, dry necrosis at or around the site of artificial inoculation?', answer: 'Hypersensitivity (atypical symptom)', exp: 'Ex.5_PPAT115 page 1 identifies this atypical symptom as hypersensitivity, the plant\'s defense reaction.' },
+    { id: 'id14', ex: 'Ex. 5', diff: 'Recall', q: 'What low-pressured sprayer is named in the Exercise 5 handout for applying bacterial suspension in the Spray Method?', answer: 'DeVilbiss atomizer', exp: 'Page 2 specifies spraying both leaf surfaces with a low-pressured sprayer, a DeVilbiss atomizer.' },
+    { id: 'id15', ex: 'Ex. 5', diff: 'Recall', q: 'Which inoculation method involves making a tangential razor-blade incision on a tomato stem, applying inoculum drops, and binding with masking tape?', answer: 'Slit inoculation', exp: 'Page 2 Method 3 describes slit inoculation.' },
+
+    // Ex 6
+    { id: 'id16', ex: 'Ex. 6', diff: 'Recall', q: 'What physical phase-change process removes water from a frozen product directly into a gaseous state during lyophilization?', answer: 'Sublimation', exp: 'Exercise 6 Slide 6 defines lyophilization as removing water/solvents via sublimation (frozen liquid -> gas without liquid phase).' },
+    { id: 'id17', ex: 'Ex. 6', diff: 'Recall', q: 'What specific agar medium is used for growing 48-hr stab or streak cultures in the Exercise 6 oil-overlay procedure?', answer: 'Chalk agar', exp: 'Slide 20 specifies preparing 48-hr-old stab or streak cultures on chalk agar before covering with sterile mineral oil.' },
+    { id: 'id18', ex: 'Ex. 6', diff: 'Recall', q: 'What is the critical pH to which sterile distilled water must be adjusted before suspending bacteria for water storage?', answer: 'pH 7', exp: 'Slide 19 notes it is critical that the sterile distilled water pH is adjusted to 7.' },
+
+    // Ex 7
+    { id: 'id19', ex: 'Ex. 7', diff: 'Recall', q: 'What lipid-soluble dye is used to stain poly-β-hydroxybutyrate (PHB) lipid granules for 15 minutes?', answer: 'Sudan Black B (3% solution in 70% alcohol)', exp: 'Exercise 7 Slides 5, 11, and 12 specify Sudan Black B for staining PHB lipid granules.' },
+    { id: 'id20', ex: 'Ex. 7', diff: 'Recall', q: 'What gelatinous layer lies immediately exterior to the bacterial cell wall and is often called a slime layer?', answer: 'Capsule', exp: 'Slide 13 defines a capsule as a gelatinous layer exterior to the cell wall, often referred to as a slime layer.' },
+    { id: 'id21', ex: 'Ex. 7', diff: 'Recall', q: 'What primary dye is used for 10 minutes in Bartholomew and Mittwer\'s "cold" spore staining method?', answer: 'Malachite green', exp: 'Slide 19 Step b specifies staining for 10 minutes with malachite green without allowing it to dry.' }
+  ];
+
+  const ENUM_BANK = [
+    // Ex 1
+    { id: 'en1', ex: 'Ex. 1', diff: 'Recall', count: 3, q: 'Enumerate the 3 ways of inducing bacterial ooze shown in Exercise 1.', items: ['Test tube ooze technique', 'Moist chamber method', 'Slide ooze technique'], exp: 'Exercise 1 Slide 10 illustrates these three techniques for inducing bacterial ooze.' },
+    { id: 'en2', ex: 'Ex. 1', diff: 'Recall', count: 4, q: 'Enumerate the 4 bacterial genera listed as causing galls on stems and roots.', items: ['Agrobacterium', 'Pseudomonas', 'Rhizobacter', 'Rhodococcus'], exp: 'Exercise 1 Slide 8 lists these four genera under galls on stems and roots.' },
+
+    // Ex 2
+    { id: 'en3', ex: 'Ex. 2', diff: 'Recall', count: 4, q: 'Enumerate the 4 types of culture media based on function (Slide 3/6–8).', items: ['General Purpose Media', 'Enriched Media', 'Selective Media', 'Differential Media'], exp: 'Exercise 2 Slide 3 lists these four functional types (Slide 9 also adds Semi-selective and Selective-differential under Plant Pathology selectivity).' },
+    { id: 'en4', ex: 'Ex. 2', diff: 'Recall', count: 3, q: 'Enumerate the 3 sterilization methods for culture media and glassware along with their conditions.', items: ['Autoclave / Pressure cooker — 15 psi for 15–30 mins (121–123°C)', 'Filter sterilizer / Millipore — for enzymes, vitamins, or heat-sensitive compounds', 'Dry heat / Dry hot oven — 180°C for 1 hr or more'], exp: 'Exercise 2 Slide 16 lists these three sterilization methods and parameters.' },
+
+    // Ex 3
+    { id: 'en5', ex: 'Ex. 3', diff: 'Recall', count: 5, q: 'Enumerate the Five I\'s used by microbiologists to culture and characterize microorganisms.', items: ['Inoculation', 'Isolation', 'Incubation', 'Inspection', 'Identification'], exp: 'Exercise 3 Slide 3 defines the Five I\'s in this exact sequence.' },
+    { id: 'en6', ex: 'Ex. 3', diff: 'Recall', count: 3, q: 'Enumerate the 3 pure culture technique requirements (Slide 9).', items: ['All apparatus and media must be previously sterilized', 'The desired bacterium must be separated from naturally occurring mixtures into sterilized medium', 'Other microorganisms must be prevented from subsequently entering the culture'], exp: 'Exercise 3 Slide 9 lists these three core requirements for pure culture.' },
+
+    // Ex 4
+    { id: 'en7', ex: 'Ex. 4', diff: 'Recall', count: 4, q: 'Enumerate the 4 types of counting chambers listed in Exercise 4.', items: ['Ordinary Neubauer counting chamber', 'Improved Neubauer counting chamber', 'Levy\'s counting chamber', 'Fuch\'s Rosenthal chamber'], exp: 'Exercise 4 Slide 8 lists these four types (with Improved Neubauer bolded).' },
+    { id: 'en8', ex: 'Ex. 4', diff: 'Recall', count: 6, q: 'Enumerate the 6 reasons why knowing bacterial cell concentration is necessary.', items: ['Standardization of experiments', 'Assessment of virulence', 'Inoculation accuracy', 'Growth and survival studies', 'Quality control in bioproducts', 'Detection and diagnosis'], exp: 'Exercise 4 Slide 2 lists all six reasons.' },
+
+    // Ex 5
+    { id: 'en9', ex: 'Ex. 5', diff: 'Recall', count: 6, q: 'Enumerate the 6 inoculation methods described in the Exercise 5 handout.', items: ['Spray Method', 'Stab Inoculation (or Pricking)', 'Slit Inoculation', 'Syringe Inoculation (Injection Method)', 'Swab Inoculation', 'Cut Inoculations'], exp: 'Ex.5_PPAT115 pages 1–2 detail these six methods.' },
+    { id: 'en10', ex: 'Ex. 5', diff: 'Recall', count: 3, q: 'Enumerate the 3 data items gathered during daily observation of artificially inoculated plants.', items: ['Determine which isolates cause diseases on host plants', 'Incubation periods of each disease', 'Description of disease symptoms on inoculated plants or type of disease which resulted (3–14 days)'], exp: 'Ex.5_PPAT115 page 3 lists these three observation data points.' },
+
+    // Ex 6
+    { id: 'en11', ex: 'Ex. 6', diff: 'Recall', count: 4, q: 'Enumerate the 4 objectives of bacterial culture preservation.', items: ['Reduce the organism\'s metabolic rate as low as possible while maintaining viability', 'High recovery or survival rate', 'Restrict genetic change (mutation)', 'Avoid contamination'], exp: 'Exercise 6 Slide 3 lists these four preservation objectives.' },
+    { id: 'en12', ex: 'Ex. 6', diff: 'Recall', count: 5, q: 'Enumerate the 5 laboratory preservation methods detailed in Exercise 6 (excluding lyophilization).', items: ['Periodic Subculture', 'Storage Under Mineral Oil / Oil-overlay method', 'Preservation in Sterile Soil', 'Storage in Sterile Distilled Water', 'Storage in Glycerol Solution'], exp: 'Exercise 6 Slides 10–18 cover these five methods.' },
+
+    // Ex 7
+    { id: 'en13', ex: 'Ex. 7', diff: 'Recall', count: 4, q: 'Enumerate the 4 factors on which success in Gram staining depends.', items: ['Freshly made reagents (< 1 year old; iodine stored in brown bottle / dark)', 'Young, freshly grown culture (~24-hr old, exponential phase)', 'Known positive and known negative control isolates', 'Well-prepared, thin smear without clumping'], exp: 'Exercise 7 Slide 9 lists factors (a) through (d).' },
+    { id: 'en14', ex: 'Ex. 7', diff: 'Recall', count: 4, q: 'Enumerate the 4 staining/differentiation methods covered in Exercise 7 alongside Gram staining.', items: ['KOH Test for Gram-differentiation without staining', 'Stain for Lipid Granules (Sudan Black B)', 'Capsular Staining (Anthony\'s method & India Ink method)', 'Spore Staining (Bartholomew and Mittwer\'s "cold" method)'], exp: 'Exercise 7 covers Gram staining plus these four additional methods.' }
+  ];
+
+  const MATCH_SETS = [
+    {
+      id: 'ms1',
+      title: 'Set 1: Diseases, Symptoms & Sampling Sites (Ex. 1 & Ex. 3)',
+      pairs: [
+        { key: 'a', left: 'Pectobacterium carotovorum pv. carotovorum', right: 'Slimy, mushy soft rot with repulsive odor', exp: 'Ex. 1 Slide 5: Carrot soft rot caused by P. carotovorum pv. carotovorum.' },
+        { key: 'b', left: 'Ralstonia solanacearum', right: 'Sudden wilt, adventitious roots & inner stem browning', exp: 'Ex. 1 Slides 6 & 13: Bacterial wilt in tomato.' },
+        { key: 'c', left: 'Agrobacterium tumefaciens', right: 'Solid, woody crown galls on rose stems/roots', exp: 'Ex. 1 Slide 8: Bacterial crown gall of rose.' },
+        { key: 'd', left: 'Vascular wilt isolation site', right: 'Vascular tissues of the upper part of the stem', exp: 'Ex. 3 Slide 11: Sample vascular tissues of the upper stem.' },
+        { key: 'e', left: 'Soft rot isolation site', right: '2–3 mm² sections from advancing margin of inner rot', exp: 'Ex. 3 Slide 11: Inner affected parts at the advancing margin.' }
+      ]
+    },
+    {
+      id: 'ms2',
+      title: 'Set 2: Bacteriological Media & Target Pathogens (Ex. 2)',
+      pairs: [
+        { key: 'a', left: 'Wakimoto\'s Semi-Synthetic Medium', right: 'Xanthomonas oryzae pv. oryzae', exp: 'Ex. 2 Slide 11.' },
+        { key: 'b', left: 'Tetrazolium Chloride Agar (TZCA)', right: 'Differentiates virulent vs. avirulent Ralstonia solanacearum', exp: 'Ex. 2 Slide 12.' },
+        { key: 'c', left: 'King\'s Medium B (KMB)', right: 'Fluorescent vs. non-fluorescent Pseudomonas species', exp: 'Ex. 2 Slide 14.' },
+        { key: 'd', left: 'YDC Medium (with finely ground CaCO3)', right: 'Longer-term storage of bacterial cultures', exp: 'Ex. 2 Slide 13.' },
+        { key: 'e', left: 'Crystal Violet Pectate (CVP)', right: 'Selective medium for pectolytic Erwinia / Pectobacterium', exp: 'Ex. 2 Slide 14.' }
+      ]
+    },
+    {
+      id: 'ms3',
+      title: 'Set 3: Concentration & Inoculation Methods (Ex. 4 & Ex. 5)',
+      pairs: [
+        { key: 'a', left: 'Zones A–E (5 central medium squares)', right: 'Used for counting small cells (bacteria) in hemocytometer', exp: 'Ex. 4 Slide 14.' },
+        { key: 'b', left: '30–300 colonies', right: 'Statistically significant colony count range per plate', exp: 'Ex. 4 Slide 20.' },
+        { key: 'c', left: 'Spray Method (DeVilbiss atomizer)', right: 'Best mimics natural leaf-spot entry through open stomata', exp: 'Ex. 5 page 2.' },
+        { key: 'd', left: 'Swab Inoculation', right: 'Freshly cut 1 cm carrot/potato discs in moist Petri plate', exp: 'Ex. 5 page 2.' },
+        { key: 'e', left: 'Cut Inoculation (sterilized scissors)', right: 'Clipping leaf tips for rice BLB or cassava bacterial blight', exp: 'Ex. 5 page 2.' }
+      ]
+    },
+    {
+      id: 'ms4',
+      title: 'Set 4: Preservation & Staining Results (Ex. 6 & Ex. 7)',
+      pairs: [
+        { key: 'a', left: 'Lyophilization (Freeze-drying)', right: 'Removes water via sublimation; high genetic stability', exp: 'Ex. 6 Slides 6–7.' },
+        { key: 'b', left: '60% Glycerol at -20°C or -80°C', right: 'Stabilizes frozen bacteria & prevents membrane damage', exp: 'Ex. 6 Slides 17 & 19.' },
+        { key: 'c', left: '3% KOH positive stringing (<15 sec)', right: 'Indicates Gram-negative bacteria without staining', exp: 'Ex. 7 Slide 10.' },
+        { key: 'd', left: 'Sudan Black B + Safranin', right: 'Blue-black/blue-gray PHB granules in light pink cell', exp: 'Ex. 7 Slide 12.' },
+        { key: 'e', left: 'India Ink + Crystal Violet (no heat fix)', right: 'Clear capsule halo, violet cell, dark/black background', exp: 'Ex. 7 Slide 16.' }
+      ]
+    }
+  ];
+
+  const ESSAY_BANK = [
+    {
+      id: 'es1', ex: 'Ex. 1', diff: 'Understanding',
+      q: 'Compare how you would check for bacterial ooze in (a) leaf spot/blight specimens versus (b) fleshy tissues and wilt-affected stems.',
+      points: [
+        'Leaf spot/blight: Cut a small tissue section, mount in a drop of sterile water on a clean glass slide, and observe under a microscope for bacteria streaming out from the cut tissue edges into the water.',
+        'Fleshy tissues / wilt-affected stem: Cut a portion of diseased tissue, suspend it in a test tube containing clean water, and view against transmitted light for milky exudates oozing out.',
+        'Also note secondary clues for fleshy/wilt tissues: foul odor (soft rot) and inner stem browning/vascular discoloration (bacterial wilt).'
+      ],
+      exp: 'Based on Exercise 1 Slides 12–13.'
+    },
+    {
+      id: 'es2', ex: 'Ex. 2', diff: 'Understanding',
+      q: 'Differentiate selective media from differential media, and give one concrete example (with its key mechanism or color reaction) for each from Exercise 2.',
+      points: [
+        'Selective media contain one or more inhibitory agents that suppress unwanted microbes while allowing target microbes to grow (e.g., Mannitol Salt Agar with 7.5% NaCl inhibits most human pathogens but allows Staphylococcus aureus; or PCNB/Komada for Fusarium).',
+        'Differential media allow multiple types of microorganisms to grow and use indicators so organisms show visible differences like color (e.g., EMBA: E. coli = greenish metallic sheen, Enterobacter aerogenes = pink/buff with darker centers, Pseudomonas aeruginosa = colorless; or TZCA for virulent vs. avirulent R. solanacearum).'
+      ],
+      exp: 'Based on Exercise 2 Slides 7–9 and 12.'
+    },
+    {
+      id: 'es3', ex: 'Ex. 2', diff: 'Application',
+      q: 'Explain two special preparation precautions required when making YDC medium, and explain why heat-unstable ingredients cannot simply be autoclaved with the agar base.',
+      points: [
+        'In YDC medium: (1) Dextrose (glucose) must be autoclaved separately; (2) Calcium carbonate (CaCO3) must be finely ground so it will not precipitate quickly.',
+        'Heat-unstable compounds (e.g., enzymes, vitamins, or TTC per Slide 19) break down under autoclave heat; therefore, they must be sterilized by filtration through a bacterial-proof (0.22 µm Millipore) filter and added aseptically to the separately autoclaved, cooled medium.'
+      ],
+      exp: 'Based on Exercise 2 Slides 13, 16, and 19.'
+    },
+    {
+      id: 'es4', ex: 'Ex. 3', diff: 'Understanding',
+      q: 'Why is obtaining a pure culture considered the first requisite in studying plant pathogenic bacteria, and what are the three basic rules of pure culture technique?',
+      points: [
+        'A pure culture contains only a single strain or species, which is required before studying biological, physiological, or pathogenic properties accurately.',
+        'Rule 1: All apparatus and media must be previously sterilized.',
+        'Rule 2: The desired bacterium must be separated from naturally occurring mixtures into sterilized medium.',
+        'Rule 3: Other microorganisms must be prevented from subsequently entering the culture.'
+      ],
+      exp: 'Based on Exercise 3 Slide 9.'
+    },
+    {
+      id: 'es5', ex: 'Ex. 4', diff: 'Application',
+      q: 'Show the complete step-by-step calculation for: (a) A spread plate inoculated with 0.1 mL of a 1:1,000 dilution yields 240 colonies. (b) Explain why you would reject a neighboring plate that has 12 colonies or 450 colonies.',
+      points: [
+        'Formula: CFU/mL = (No. of colonies × Total dilution factor) / Volume plated in mL.',
+        'Substitution: (240 × 1,000) / 0.1 = 240,000 / 0.1 = 2,400,000 CFU/mL (2.4 × 10⁶ CFU/mL).',
+        'Why reject 12 or 450: Only plates showing 30–300 colonies are counted because this range is considered statistically significant.'
+      ],
+      exp: 'Verified in Python; formula and 30–300 rule from Exercise 4 Slide 20.'
+    },
+    {
+      id: 'es6', ex: 'Ex. 4', diff: 'Understanding',
+      q: 'Compare the pour plate method and the spread plate method in terms of inoculum placement, agar addition, and where colonies grow.',
+      points: [
+        'Pour plate: Pipette 1.0 or 0.1 mL of bacterial dilution into an empty sterile plate, pour melted cooled (~45°C) agar over it, swirl to mix, and let solidify. Colonies grow both IN and ON the solidified medium.',
+        'Spread plate: Pipette 0.1 mL of bacterial dilution onto a plate already containing solid medium and spread evenly across the surface. Colonies grow ONLY on the surface of the medium.'
+      ],
+      exp: 'Based on Exercise 4 Slide 19 (and Ex. 3 Slide 7).'
+    },
+    {
+      id: 'es7', ex: 'Ex. 5', diff: 'Understanding',
+      q: 'Distinguish typical symptoms from atypical symptoms (hypersensitive reaction) in artificial inoculation, and explain why the spray method avoids atypical symptoms.',
+      points: [
+        'Typical symptoms match the exact alterations seen on naturally infected plants.',
+        'Atypical symptoms appear earlier as rapid, dry necrosis at or immediately around the inoculation site — a plant defense reaction (hypersensitivity) that can also occur if the inoculation method is wrong.',
+        'The spray method avoids atypical symptoms because only a few bacterial cells penetrate intercellular spaces through open stomata, closely mimicking natural infection.'
+      ],
+      exp: 'Based on Ex.5_PPAT115 pages 1–2.'
+    },
+    {
+      id: 'es8', ex: 'Ex. 6', diff: 'Understanding',
+      q: 'Compare Periodic Subculture with Storage in Sterile Distilled Water and Storage in 60% Glycerol in terms of genetic stability and main risks.',
+      points: [
+        'Periodic subculture: Traditional, but carries high risk of variant selection (genetic change), contamination, mislabeling, and culture loss.',
+        'Sterile distilled water (pH 7): Good for Gram-negative rods like Pseudomonads, but slow growth may continue (so genetic stability is not expected) and liquid storage makes contamination a frequent problem.',
+        '60% Glycerol (-20°C or -80°C): Glycerol stabilizes frozen bacteria and prevents cell membrane damage, allowing stable long-term storage for many years.'
+      ],
+      exp: 'Based on Exercise 6 Slides 10, 16, 17, and 19.'
+    },
+    {
+      id: 'es9', ex: 'Ex. 7', diff: 'Understanding',
+      q: 'Explain the principle and steps of the 3% KOH test for Gram differentiation without staining, and state how Gram-positive and Gram-negative results differ.',
+      points: [
+        'Place 2 drops of 3% (w/v) KOH on a clean glass slide and mix bacterial cells rapidly in a circular motion with the flat side of a wooden toothpick.',
+        'After 5–8 seconds, alternately raise and lower the toothpick just off the slide surface to check for stringing within 15 seconds.',
+        'Gram-negative bacteria increase drop viscosity and form a mucoid thread (positive KOH test); Gram-positive bacteria show no stringing and generally disperse in the drop.'
+      ],
+      exp: 'Based on Exercise 7 Slide 10.'
+    },
+    {
+      id: 'es10', ex: 'Ex. 7', diff: 'Understanding',
+      q: 'Compare Anthony\'s method and the India Ink method of capsular staining (reagents, heat-fixing rule, and final appearance).',
+      points: [
+        'Both methods forbid heat-fixing because heat causes cell shrinkage that distorts the capsule.',
+        'Anthony\'s method: Crystal violet (primary stain, 7 min) + 20% aqueous CuSO4 (decolorizer & counterstain). Result: violet/dark blue cells, light violet background, faint blue / blue-violet / colorless capsule halo.',
+        'India Ink method: India ink (acidic/negative stain for background) + Crystal violet (basic/positive stain for cell, 30 sec). Result: dark/black background, violet cell, clear capsule halo.'
+      ],
+      exp: 'Based on Exercise 7 Slides 14–17.'
+    }
+  ];
+
+  /* =========================================================================
+     3. STATE MANAGEMENT (In-memory primary + safe try/catch theme persistence)
+     ========================================================================= */
+
+  const state = {
+    view: 'home',         // 'home' | 'topics' | 'drills' | 'cheatsheet'
+    topicIndex: 0,        // 0..6
+    drillTab: 'mcq',      // 'mcq' | 'tf' | 'id' | 'enum' | 'match' | 'essay'
+    drillFilter: 'All',   // 'All' | 'Ex. 1'..'Ex. 7'
+
+    // Per-question states
+    quickAnswers: {},     // key: "ex1_0" -> selected index
+    mcqOrder: MCQ_BANK.map(q => q.id),
+    mcqAnswers: {},       // id -> selected index
+
+    tfOrder: TF_BANK.map(q => q.id),
+    tfAnswers: {},        // id -> boolean
+
+    idOrder: ID_BANK.map(q => q.id),
+    idRevealed: {},       // id -> true
+    idInput: {},          // id -> string
+    idGrade: {},          // id -> 'hit' | 'miss'
+
+    enumOrder: ENUM_BANK.map(q => q.id),
+    enumRevealed: {},     // id -> true
+    enumGrade: {},        // id -> 'hit' | 'miss'
+
+    matchState: {},       // setId -> { rightOrder: [...], selectedLeft: key|null, matched: {key:true}, wrongFlash: {side,key}|null, lastExp: string }
+
+    essayOrder: ESSAY_BANK.map(q => q.id),
+    essayRevealed: {},    // id -> true
+    essayNotes: {},       // id -> string
+    essayGrade: {}        // id -> 'hit' | 'miss'
+  };
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function initMatchSet(set) {
+    state.matchState[set.id] = {
+      rightOrder: shuffleArray(set.pairs.map(p => p.key)),
+      selectedLeft: null,
+      matched: {},
+      wrongPair: null,
+      lastExp: ''
+    };
+  }
+  MATCH_SETS.forEach(initMatchSet);
+
+  /* =========================================================================
+     4. THEME HANDLING (Auto system + toggle, safe storage)
+     ========================================================================= */
+
+  function getSavedTheme() {
+    try { return window.localStorage.getItem('ppat115_theme'); } catch (e) { return null; }
+  }
+  function saveTheme(val) {
+    try { window.localStorage.setItem('ppat115_theme', val); } catch (e) {}
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const icon = document.getElementById('themeIcon');
+    if (!icon) return;
+    if (theme === 'dark') {
+      icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    } else {
+      icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>';
+    }
+  }
+
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = getSavedTheme() || (prefersDark ? 'dark' : 'light');
+  applyTheme(initialTheme);
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) {
+      mq.addEventListener('change', (e) => {
+        if (!getSavedTheme()) applyTheme(e.matches ? 'dark' : 'light');
+      });
+    }
+  }
+
+  document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    saveTheme(next);
+  });
+
+  /* =========================================================================
+     5. SCORE COMPUTATION
+     ========================================================================= */
+
+  function getDrillStats() {
+    let mcqDone = 0, mcqCorrect = 0;
+    MCQ_BANK.forEach(q => {
+      if (state.mcqAnswers[q.id] !== undefined) {
+        mcqDone++;
+        if (state.mcqAnswers[q.id] === q.answer) mcqCorrect++;
+      }
+    });
+
+    let tfDone = 0, tfCorrect = 0;
+    TF_BANK.forEach(q => {
+      if (state.tfAnswers[q.id] !== undefined) {
+        tfDone++;
+        if (state.tfAnswers[q.id] === q.answer) tfCorrect++;
+      }
+    });
+
+    let idDone = 0, idCorrect = 0;
+    ID_BANK.forEach(q => {
+      if (state.idGrade[q.id]) {
+        idDone++;
+        if (state.idGrade[q.id] === 'hit') idCorrect++;
+      }
+    });
+
+    let enumDone = 0, enumCorrect = 0;
+    ENUM_BANK.forEach(q => {
+      if (state.enumGrade[q.id]) {
+        enumDone++;
+        if (state.enumGrade[q.id] === 'hit') enumCorrect++;
+      }
+    });
+
+    let matchDone = 0, matchTotal = 0;
+    MATCH_SETS.forEach(s => {
+      matchTotal += s.pairs.length;
+      matchDone += Object.keys(state.matchState[s.id].matched).length;
+    });
+
+    let essayDone = 0, essayCorrect = 0;
+    ESSAY_BANK.forEach(q => {
+      if (state.essayGrade[q.id]) {
+        essayDone++;
+        if (state.essayGrade[q.id] === 'hit') essayCorrect++;
+      }
+    });
+
+    const totalItems = MCQ_BANK.length + TF_BANK.length + ID_BANK.length + ENUM_BANK.length + matchTotal + ESSAY_BANK.length;
+    const totalDone = mcqDone + tfDone + idDone + enumDone + matchDone + essayDone;
+    const totalCorrect = mcqCorrect + tfCorrect + idCorrect + enumCorrect + matchDone + essayCorrect;
+
+    return {
+      mcq: { done: mcqDone, correct: mcqCorrect, total: MCQ_BANK.length },
+      tf: { done: tfDone, correct: tfCorrect, total: TF_BANK.length },
+      id: { done: idDone, correct: idCorrect, total: ID_BANK.length },
+      enum: { done: enumDone, correct: enumCorrect, total: ENUM_BANK.length },
+      match: { done: matchDone, correct: matchDone, total: matchTotal },
+      essay: { done: essayDone, correct: essayCorrect, total: ESSAY_BANK.length },
+      totalItems, totalDone, totalCorrect
+    };
+  }
+
+  function updateGlobalScorePill() {
+    const s = getDrillStats();
+    const pill = document.getElementById('globalScorePill');
+    if (pill) {
+      pill.textContent = `${s.totalCorrect} / ${s.totalDone > 0 ? s.totalDone : s.totalItems}`;
+      pill.title = `Correct: ${s.totalCorrect} | Answered: ${s.totalDone} / ${s.totalItems}`;
+    }
+  }
+
+  /* =========================================================================
+     6. RENDER HELPERS
+     ========================================================================= */
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderHome() {
+    const s = getDrillStats();
+    const pct = s.totalItems ? Math.round((s.totalDone / s.totalItems) * 100) : 0;
+
+    return `
+      <div class="view">
+        <section class="glass hero-card">
+          <span class="eyebrow">PPat 115 · Exercises 1–7</span>
+          <h1>Introductory Phytobacteriology</h1>
+          <p>Clean study tables, exam trap notes, and six interactive drill modes built strictly from your Visayas State University lab slides and inoculation handout.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-action="start-topics" type="button">Start Studying</button>
+            <button class="btn" data-action="go-drills" type="button">Jump to Drills</button>
+            <button class="btn" data-action="go-cheatsheet" type="button">Open Cheat Sheet</button>
+          </div>
+        </section>
+
+        <section class="stat-row">
+          <div class="glass stat-card">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Lab Exercises Covered</div>
+          </div>
+          <div class="glass stat-card">
+            <div class="stat-value">${s.totalItems + 21}</div>
+            <div class="stat-label">Total Practice Items</div>
+          </div>
+          <div class="glass stat-card">
+            <div class="stat-value">${pct}%</div>
+            <div class="stat-label">Drills Completed (${s.totalDone}/${s.totalItems})</div>
+          </div>
+          <div class="glass stat-card">
+            <div class="stat-value">${s.totalDone ? Math.round((s.totalCorrect / s.totalDone) * 100) + '%' : '—'}</div>
+            <div class="stat-label">Drill Accuracy</div>
+          </div>
+        </section>
+
+        <div class="glass card">
+          <h2>Exercises Overview</h2>
+          <p class="muted" style="margin-bottom:14px;">Tap any exercise to open its structured tables, trap notes, and 3-item quick check.</p>
+          <div class="topic-grid">
+            ${TOPICS.map((t, idx) => `
+              <button class="topic-tile" data-open-topic="${idx}" type="button">
+                <span class="topic-badge">${esc(t.code)}</span>
+                <span class="topic-tile-title">${esc(t.title)}</span>
+                <span class="topic-tile-meta">${esc(t.subtitle)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTopicPage() {
+    const t = TOPICS[state.topicIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+    let qcCorrect = 0, qcDone = 0;
+    t.quickCheck.forEach((q, qi) => {
+      const key = `${t.id}_${qi}`;
+      if (state.quickAnswers[key] !== undefined) {
+        qcDone++;
+        if (state.quickAnswers[key] === q.answer) qcCorrect++;
+      }
+    });
+
+    return `
+      <div class="view">
+        <div class="pill-bar" role="tablist" aria-label="Exercises">
+          ${TOPICS.map((item, i) => `
+            <button class="pill ${i === state.topicIndex ? 'active' : ''}" data-select-topic="${i}" type="button">${esc(item.code)}</button>
+          `).join('')}
+        </div>
+
+        <section class="glass card">
+          <span class="eyebrow">${esc(t.code)} of 7</span>
+          <h1>${esc(t.title)}</h1>
+          <p>${esc(t.subtitle)}</p>
+
+          ${t.sections.map(sec => `
+            <div class="section-gap">
+              <h3>${esc(sec.heading)}</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>${sec.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${sec.rows.map(row => `
+                      <tr>${row.map((cell, ci) => `<td>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`).join('')}</tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="callout">
+            <div class="callout-title">Exam Traps &amp; Slide Notes</div>
+            <ul>
+              ${t.trap.map(note => `<li>${note}</li>`).join('')}
+            </ul>
+          </div>
+        </section>
+
+        <section class="glass card">
+          <div class="drill-toolbar">
+            <div>
+              <h2 style="margin:0;">Quick Check (${esc(t.code)})</h2>
+              <span class="muted">Score: ${qcCorrect} / ${t.quickCheck.length}</span>
+            </div>
+            ${qcDone > 0 ? `<button class="btn btn-sm" data-reset-qc="${t.id}" type="button">Retake Quick Check</button>` : ''}
+          </div>
+
+          ${t.quickCheck.map((q, qi) => {
+            const key = `${t.id}_${qi}`;
+            const chosen = state.quickAnswers[key];
+            const answered = chosen !== undefined;
+            const isRight = answered && chosen === q.answer;
+            return `
+              <div class="q-card" style="background: var(--glass-bg-subtle);">
+                <div class="q-prompt">${qi + 1}. ${esc(q.q)}</div>
+                <div class="options-list">
+                  ${q.options.map((opt, oi) => {
+                    let cls = 'option-btn';
+                    if (answered) {
+                      if (oi === q.answer) cls += ' correct';
+                      else if (oi === chosen) cls += ' wrong';
+                    }
+                    return `
+                      <button class="${cls}" data-qc-key="${key}" data-qc-opt="${oi}" type="button" ${answered ? 'disabled' : ''}>
+                        <span class="option-letter">${letters[oi]}</span>
+                        <span>${esc(opt)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${answered ? `
+                  <div class="explanation ${isRight ? 'is-correct' : 'is-wrong'}">
+                    <div class="exp-lead">${isRight ? 'Correct' : 'Not quite'}</div>
+                    <div>${esc(q.exp)}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+
+          <div class="topic-footer-nav">
+            <button class="btn" data-step-topic="-1" type="button" ${state.topicIndex === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>← Previous Exercise</button>
+            ${state.topicIndex < TOPICS.length - 1
+              ? `<button class="btn btn-primary" data-step-topic="1" type="button">Next Exercise →</button>`
+              : `<button class="btn btn-primary" data-action="go-drills" type="button">Start Drills →</button>`
+            }
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderDrills() {
+    const s = getDrillStats();
+    const tabs = [
+      { id: 'mcq', label: `Multiple Choice (${s.mcq.correct}/${s.mcq.total})` },
+      { id: 'tf', label: `True / False (${s.tf.correct}/${s.tf.total})` },
+      { id: 'id', label: `Identification (${s.id.correct}/${s.id.total})` },
+      { id: 'enum', label: `Enumeration (${s.enum.correct}/${s.enum.total})` },
+      { id: 'match', label: `Matching (${s.match.done}/${s.match.total})` },
+      { id: 'essay', label: `Essay (${s.essay.correct}/${s.essay.total})` }
+    ];
+
+    let bodyHtml = '';
+    if (state.drillTab === 'mcq') bodyHtml = renderMcqDrill();
+    else if (state.drillTab === 'tf') bodyHtml = renderTfDrill();
+    else if (state.drillTab === 'id') bodyHtml = renderIdDrill();
+    else if (state.drillTab === 'enum') bodyHtml = renderEnumDrill();
+    else if (state.drillTab === 'match') bodyHtml = renderMatchDrill();
+    else if (state.drillTab === 'essay') bodyHtml = renderEssayDrill();
+
+    return `
+      <div class="view">
+        <div class="pill-bar" role="tablist" aria-label="Drill types">
+          ${tabs.map(tb => `
+            <button class="pill ${state.drillTab === tb.id ? 'active' : ''}" data-drill-tab="${tb.id}" type="button">${esc(tb.label)}</button>
+          `).join('')}
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function renderFilterControl() {
+    const exOpts = ['All', 'Ex. 1', 'Ex. 2', 'Ex. 3', 'Ex. 4', 'Ex. 5', 'Ex. 6', 'Ex. 7'];
+    return `
+      <select class="filter-select" id="drillFilterSelect" aria-label="Filter by exercise">
+        ${exOpts.map(opt => `<option value="${opt}" ${state.drillFilter === opt ? 'selected' : ''}>${opt === 'All' ? 'All Exercises' : opt}</option>`).join('')}
+      </select>
+    `;
+  }
+
+  function renderMcqDrill() {
+    const letters = ['A', 'B', 'C', 'D'];
+    const items = state.mcqOrder
+      .map(id => MCQ_BANK.find(q => q.id === id))
+      .filter(q => state.drillFilter === 'All' || q.ex === state.drillFilter);
+
+    const done = items.filter(q => state.mcqAnswers[q.id] !== undefined).length;
+    const correct = items.filter(q => state.mcqAnswers[q.id] === q.answer).length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+    return `
+      <div class="glass card">
+        <div class="drill-toolbar">
+          <div>
+            <h2 style="margin:0;">Multiple Choice</h2>
+            <span class="muted">Tap an option for immediate feedback · Score: ${correct} / ${items.length}</span>
+          </div>
+          <div class="toolbar-group">
+            ${renderFilterControl()}
+            <button class="btn btn-sm" data-shuffle="mcq" type="button">Shuffle</button>
+            <button class="btn btn-sm" data-retake="mcq" type="button">Retake</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-text">${done} / ${items.length}</span>
+        </div>
+
+        ${items.map((q, idx) => {
+          const chosen = state.mcqAnswers[q.id];
+          const answered = chosen !== undefined;
+          const isRight = answered && chosen === q.answer;
+          return `
+            <div class="q-card">
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag tag-accent">${esc(q.ex)}</span>
+                  <span class="tag">${esc(q.diff)}</span>
+                </div>
+                <span class="muted">#${idx + 1}</span>
+              </div>
+              <div class="q-prompt">${esc(q.q)}</div>
+              <div class="options-list">
+                ${q.options.map((opt, oi) => {
+                  let cls = 'option-btn';
+                  if (answered) {
+                    if (oi === q.answer) cls += ' correct';
+                    else if (oi === chosen) cls += ' wrong';
+                  }
+                  return `
+                    <button class="${cls}" data-mcq-id="${q.id}" data-mcq-opt="${oi}" type="button" ${answered ? 'disabled' : ''}>
+                      <span class="option-letter">${letters[oi]}</span>
+                      <span>${esc(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${answered ? `
+                <div class="explanation ${isRight ? 'is-correct' : 'is-wrong'}">
+                  <div class="exp-lead">${isRight ? 'Correct' : 'Incorrect — Correct answer: ' + letters[q.answer]}</div>
+                  <div>${esc(q.exp)}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderTfDrill() {
+    const items = state.tfOrder
+      .map(id => TF_BANK.find(q => q.id === id))
+      .filter(q => state.drillFilter === 'All' || q.ex === state.drillFilter);
+
+    const done = items.filter(q => state.tfAnswers[q.id] !== undefined).length;
+    const correct = items.filter(q => state.tfAnswers[q.id] === q.answer).length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+    return `
+      <div class="glass card">
+        <div class="drill-toolbar">
+          <div>
+            <h2 style="margin:0;">True or False</h2>
+            <span class="muted">Tap True or False for instant verification · Score: ${correct} / ${items.length}</span>
+          </div>
+          <div class="toolbar-group">
+            ${renderFilterControl()}
+            <button class="btn btn-sm" data-shuffle="tf" type="button">Shuffle</button>
+            <button class="btn btn-sm" data-retake="tf" type="button">Retake</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-text">${done} / ${items.length}</span>
+        </div>
+
+        ${items.map((q, idx) => {
+          const chosen = state.tfAnswers[q.id];
+          const answered = chosen !== undefined;
+          const isRight = answered && chosen === q.answer;
+          const tCls = 'option-btn' + (answered ? (q.answer === true ? ' correct' : (chosen === true ? ' wrong' : '')) : '');
+          const fCls = 'option-btn' + (answered ? (q.answer === false ? ' correct' : (chosen === false ? ' wrong' : '')) : '');
+          return `
+            <div class="q-card">
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag tag-accent">${esc(q.ex)}</span>
+                  <span class="tag">${esc(q.diff)}</span>
+                </div>
+                <span class="muted">#${idx + 1}</span>
+              </div>
+              <div class="q-prompt">${esc(q.q)}</div>
+              <div class="tf-row">
+                <button class="${tCls}" data-tf-id="${q.id}" data-tf-val="true" type="button" ${answered ? 'disabled' : ''}>
+                  <span class="option-letter">T</span><span>True</span>
+                </button>
+                <button class="${fCls}" data-tf-id="${q.id}" data-tf-val="false" type="button" ${answered ? 'disabled' : ''}>
+                  <span class="option-letter">F</span><span>False</span>
+                </button>
+              </div>
+              ${answered ? `
+                <div class="explanation ${isRight ? 'is-correct' : 'is-wrong'}">
+                  <div class="exp-lead">${isRight ? 'Correct' : 'Incorrect'}</div>
+                  <div>${esc(q.exp)}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderIdDrill() {
+    const items = state.idOrder
+      .map(id => ID_BANK.find(q => q.id === id))
+      .filter(q => state.drillFilter === 'All' || q.ex === state.drillFilter);
+
+    const done = items.filter(q => state.idGrade[q.id]).length;
+    const correct = items.filter(q => state.idGrade[q.id] === 'hit').length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+    return `
+      <div class="glass card">
+        <div class="drill-toolbar">
+          <div>
+            <h2 style="margin:0;">Identification</h2>
+            <span class="muted">Type or think of your answer, tap Reveal, then self-grade · Score: ${correct} / ${items.length}</span>
+          </div>
+          <div class="toolbar-group">
+            ${renderFilterControl()}
+            <button class="btn btn-sm" data-shuffle="id" type="button">Shuffle</button>
+            <button class="btn btn-sm" data-retake="id" type="button">Retake</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-text">${done} / ${items.length}</span>
+        </div>
+
+        ${items.map((q, idx) => {
+          const rev = !!state.idRevealed[q.id];
+          const gr = state.idGrade[q.id];
+          return `
+            <div class="q-card">
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag tag-accent">${esc(q.ex)}</span>
+                  <span class="tag">${esc(q.diff)}</span>
+                </div>
+                <span class="muted">#${idx + 1}</span>
+              </div>
+              <div class="q-prompt">${esc(q.q)}</div>
+              <input class="answer-input" type="text" placeholder="Type your answer (optional)..." value="${esc(state.idInput[q.id] || '')}" data-id-input="${q.id}">
+              ${!rev ? `<button class="btn btn-sm btn-primary" data-reveal-id="${q.id}" type="button">Reveal Answer</button>` : `
+                <div class="reveal-box">
+                  <div class="reveal-answer">${esc(q.answer)}</div>
+                  <div style="font-size:0.86rem;color:var(--text-secondary);">${esc(q.exp)}</div>
+                  <div class="self-grade">
+                    <span class="muted">Did you get it?</span>
+                    <button class="grade-btn hit ${gr === 'hit' ? 'selected' : ''}" data-grade-type="id" data-grade-id="${q.id}" data-grade-val="hit" type="button">Got it</button>
+                    <button class="grade-btn miss ${gr === 'miss' ? 'selected' : ''}" data-grade-type="id" data-grade-id="${q.id}" data-grade-val="miss" type="button">Missed it</button>
+                  </div>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderEnumDrill() {
+    const items = state.enumOrder
+      .map(id => ENUM_BANK.find(q => q.id === id))
+      .filter(q => state.drillFilter === 'All' || q.ex === state.drillFilter);
+
+    const done = items.filter(q => state.enumGrade[q.id]).length;
+    const correct = items.filter(q => state.enumGrade[q.id] === 'hit').length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+    return `
+      <div class="glass card">
+        <div class="drill-toolbar">
+          <div>
+            <h2 style="margin:0;">Enumeration</h2>
+            <span class="muted">Recall all items, tap Reveal to check, then mark your score · Score: ${correct} / ${items.length}</span>
+          </div>
+          <div class="toolbar-group">
+            ${renderFilterControl()}
+            <button class="btn btn-sm" data-shuffle="enum" type="button">Shuffle</button>
+            <button class="btn btn-sm" data-retake="enum" type="button">Retake</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-text">${done} / ${items.length}</span>
+        </div>
+
+        ${items.map((q, idx) => {
+          const rev = !!state.enumRevealed[q.id];
+          const gr = state.enumGrade[q.id];
+          return `
+            <div class="q-card">
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag tag-accent">${esc(q.ex)}</span>
+                  <span class="tag">List ${q.count} items</span>
+                </div>
+                <span class="muted">#${idx + 1}</span>
+              </div>
+              <div class="q-prompt">${esc(q.q)}</div>
+              ${!rev ? `<button class="btn btn-sm btn-primary" data-reveal-enum="${q.id}" type="button">Reveal Answer</button>` : `
+                <div class="reveal-box">
+                  <ol class="reveal-list">
+                    ${q.items.map(it => `<li>${esc(it)}</li>`).join('')}
+                  </ol>
+                  <div style="font-size:0.85rem;color:var(--text-secondary);">${esc(q.exp)}</div>
+                  <div class="self-grade">
+                    <span class="muted">Did you recall them?</span>
+                    <button class="grade-btn hit ${gr === 'hit' ? 'selected' : ''}" data-grade-type="enum" data-grade-id="${q.id}" data-grade-val="hit" type="button">Got it</button>
+                    <button class="grade-btn miss ${gr === 'miss' ? 'selected' : ''}" data-grade-type="enum" data-grade-id="${q.id}" data-grade-val="miss" type="button">Need review</button>
+                  </div>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderMatchDrill() {
+    let done = 0, total = 0;
+    MATCH_SETS.forEach(s => {
+      total += s.pairs.length;
+      done += Object.keys(state.matchState[s.id].matched).length;
+    });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    return `
+      <div class="glass card">
+        <div class="drill-toolbar">
+          <div>
+            <h2 style="margin:0;">Matching Type</h2>
+            <span class="muted">Tap a term in Column A, then tap its match in Column B · Matched: ${done} / ${total}</span>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-sm" data-retake="match" type="button">Retake &amp; Shuffle All</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-text">${done} / ${total}</span>
+        </div>
+
+        ${MATCH_SETS.map(set => {
+          const ms = state.matchState[set.id];
+          const setDone = Object.keys(ms.matched).length;
+          return `
+            <div class="q-card">
+              <div class="q-meta">
+                <h3 style="margin:0;">${esc(set.title)}</h3>
+                <span class="tag tag-accent">${setDone} / ${set.pairs.length} matched</span>
+              </div>
+              <div class="match-grid">
+                <div class="match-col">
+                  <div class="match-col-title">Column A — Term / Method</div>
+                  ${set.pairs.map(p => {
+                    const isMatched = !!ms.matched[p.key];
+                    const isSel = ms.selectedLeft === p.key;
+                    const isWrong = ms.wrongPair && ms.wrongPair.left === p.key;
+                    const cls = 'match-item' + (isMatched ? ' matched' : isSel ? ' selected' : '') + (isWrong ? ' shake' : '');
+                    return `<button class="${cls}" data-match-set="${set.id}" data-match-side="left" data-match-key="${p.key}" type="button" ${isMatched ? 'disabled' : ''}>${esc(p.left)}</button>`;
+                  }).join('')}
+                </div>
+                <div class="match-col">
+                  <div class="match-col-title">Column B — Description / Match</div>
+                  ${ms.rightOrder.map(rKey => {
+                    const p = set.pairs.find(item => item.key === rKey);
+                    const isMatched = !!ms.matched[rKey];
+                    const isWrong = ms.wrongPair && ms.wrongPair.right === rKey;
+                    const cls = 'match-item' + (isMatched ? ' matched' : '') + (isWrong ? ' shake' : '');
+                    return `<button class="${cls}" data-match-set="${set.id}" data-match-side="right" data-match-key="${rKey}" type="button" ${isMatched ? 'disabled' : ''}>${esc(p.right)}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+              ${ms.lastExp ? `
+                <div class="explanation ${ms.wrongPair ? 'is-wrong' : 'is-correct'}">
+                  <div>${esc(ms.lastExp)}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderEssayDrill() {
+    const items = state.essayOrder
+      .map(id => ESSAY_BANK.find(q => q.id === id))
+      .filter(q => state.drillFilter === 'All' || q.ex === state.drillFilter);
+
+    const done = items.filter(q => state.essayGrade[q.id]).length;
+    const correct = items.filter(q => state.essayGrade[q.id] === 'hit').length;
+    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+    return `
+      <div class="glass card">
+        <div class="drill-toolbar">
+          <div>
+            <h2 style="margin:0;">Essay &amp; Problem Solving</h2>
+            <span class="muted">Draft your answer or steps, then reveal the model rubric · Mastered: ${correct} / ${items.length}</span>
+          </div>
+          <div class="toolbar-group">
+            ${renderFilterControl()}
+            <button class="btn btn-sm" data-shuffle="essay" type="button">Shuffle</button>
+            <button class="btn btn-sm" data-retake="essay" type="button">Retake</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-text">${done} / ${items.length}</span>
+        </div>
+
+        ${items.map((q, idx) => {
+          const rev = !!state.essayRevealed[q.id];
+          const gr = state.essayGrade[q.id];
+          return `
+            <div class="q-card">
+              <div class="q-meta">
+                <div class="q-tags">
+                  <span class="tag tag-accent">${esc(q.ex)}</span>
+                  <span class="tag">${esc(q.diff)}</span>
+                </div>
+                <span class="muted">#${idx + 1}</span>
+              </div>
+              <div class="q-prompt">${esc(q.q)}</div>
+              <textarea class="essay-box" placeholder="Write your key points or calculation steps here..." data-essay-input="${q.id}">${esc(state.essayNotes[q.id] || '')}</textarea>
+              ${!rev ? `<button class="btn btn-sm btn-primary" data-reveal-essay="${q.id}" type="button">Reveal Model Answer</button>` : `
+                <div class="reveal-box">
+                  <div class="reveal-answer">Key Points to Include</div>
+                  <ul class="reveal-list">
+                    ${q.points.map(pt => `<li>${esc(pt)}</li>`).join('')}
+                  </ul>
+                  <div style="font-size:0.84rem;color:var(--text-secondary);">${esc(q.exp)}</div>
+                  <div class="self-grade">
+                    <span class="muted">Self-check:</span>
+                    <button class="grade-btn hit ${gr === 'hit' ? 'selected' : ''}" data-grade-type="essay" data-grade-id="${q.id}" data-grade-val="hit" type="button">Mastered</button>
+                    <button class="grade-btn miss ${gr === 'miss' ? 'selected' : ''}" data-grade-type="essay" data-grade-id="${q.id}" data-grade-val="miss" type="button">Needs review</button>
+                  </div>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderCheatSheet() {
+    return `
+      <div class="view">
+        <section class="glass card">
+          <span class="eyebrow">Quick Reference</span>
+          <h1>PPat 115 Master Cheat Sheet</h1>
+          <p>High-yield numbers, formulas, media recipes, staining results, and slide flags in one place.</p>
+
+          <div class="section-gap">
+            <h3>1. Key Numbers, Temperatures, pH &amp; Timings</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Parameter</th><th>Exact Value</th><th>Exercise</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Agar melting / solidifying</strong></td><td>Melts ~100°C; solidifies ~42°C; pour plate agar cooled to ~45°C</td><td>Ex. 2 &amp; 3</td></tr>
+                  <tr><td><strong>Optimal pH (Bacteria vs. Fungi)</strong></td><td>Bacteria: 7.2 (NA/KMB: 7.2–7.4); Fungi: 5.5–6.0 (adjust w/ 0.1 N HCl or NaOH)</td><td>Ex. 2</td></tr>
+                  <tr><td><strong>Sterilization</strong></td><td>Autoclave: 15 psi, 121–123°C, 15–30 min; Dry oven: 180°C, >=1 hr; Filter: 0.22 µm</td><td>Ex. 2</td></tr>
+                  <tr><td><strong>Dehydrated NA</strong></td><td>23 g NA powder per 1 L dH2O (17.25 g for 750 mL)</td><td>Ex. 2</td></tr>
+                  <tr><td><strong>Valid Colony Count Range</strong></td><td>30–300 colonies per plate (statistically significant)</td><td>Ex. 3 &amp; 4</td></tr>
+                  <tr><td><strong>Hemocytometer Geometry</strong></td><td>3×3 mm (9 mm²), depth 0.1 mm, 9 big squares (1×1 mm), central = 25 medium × 16 tiny; load 10 µL</td><td>Ex. 4</td></tr>
+                  <tr><td><strong>Inoculation Pretreatment &amp; Incubation</strong></td><td>Bell jar 24 hrs (open stomata); moist chamber 24–48 hrs post-inoculation; symptoms 3–14 days</td><td>Ex. 5</td></tr>
+                  <tr><td><strong>Preservation Temps &amp; Ratios</strong></td><td>60% glycerol (6 mL glycerol + 4 mL dH2O) at -20°C / -80°C; Sterile dH2O at pH 7 (RT or 4°C); Oil-overlay at RT / 20°C / 4°C</td><td>Ex. 6</td></tr>
+                  <tr><td><strong>Gram Stain Timings</strong></td><td>Crystal violet 1 min -> Iodine 1 min -> 95% ETOH 30 sec -> Safranin 10 sec</td><td>Ex. 1 &amp; 7</td></tr>
+                  <tr><td><strong>Other Stain Timings</strong></td><td>KOH stringing: check after 5–8 sec, positive within 15 sec; Sudan Black B: 15 min; Anthony's CV: 7 min; India Ink CV: 30 sec; Cold Spore MG: 10 min + Safranin 15 sec</td><td>Ex. 7</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-gap">
+            <h3>2. Verified Formulas (Exercise 4)</h3>
+            <div class="formula-box">
+              <strong>Hemocytometer (5 central medium squares A–E):</strong><br>
+              Cells/mL = (A + B + C + D + E) × 50,000<br>
+              <em>Example:</em> (24 + 18 + 22 + 20 + 16) × 50,000 = 100 × 50,000 = 5.0 × 10⁶ cells/mL
+            </div>
+            <div class="formula-box">
+              <strong>Dilution Plate Method:</strong><br>
+              CFU/mL = (No. of colonies × Total dilution factor) / Volume plated in mL<br>
+              <em>Example:</em> (145 colonies × 10,000) / 0.1 mL = 1.45 × 10⁷ CFU/mL
+            </div>
+          </div>
+
+          <div class="section-gap">
+            <h3>3. Bacteriological Media At-a-Glance (Exercise 2)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Medium</th><th>Primary Use / Target</th><th>Key Distinguishing Ingredient / Feature</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>NA / NB</strong></td><td>Universal bacterial medium</td><td>3 g beef extract, 5 g peptone (+ 15–20 g agar for NA) / 1 L</td></tr>
+                  <tr><td><strong>PDPA</strong></td><td>Pectobacterium / soft-rotting Erwinia</td><td>Potato water (250 g/500 mL), 20 g dextrose, 10 g peptone, 20 g agar</td></tr>
+                  <tr><td><strong>Wakimoto's</strong></td><td>Xanthomonas oryzae pv. oryzae</td><td>300 g potato, Ca(NO3)2·4H2O, Na2HPO4·12H2O, peptone, 20 g sucrose</td></tr>
+                  <tr><td><strong>TZCA / TTC</strong></td><td>Differential for Ralstonia solanacearum</td><td>Virulent: fluidal white w/ pink/red center; Avirulent: red / no pink center</td></tr>
+                  <tr><td><strong>YDC</strong></td><td>Longer-term bacterial storage</td><td>10 g yeast extract, 20 g dextrose (autoclave separately), 20 g finely ground CaCO3</td></tr>
+                  <tr><td><strong>King's Medium B</strong></td><td>Fluorescent vs. non-fluorescent Pseudomonas</td><td>20 g Proteose peptone #3, K2HPO4·3H2O, MgSO4·7H2O; pH 7.2–7.4</td></tr>
+                  <tr><td><strong>CVP</strong></td><td>Selective for pectolytic Erwinia / Pectobacterium</td><td>Recipe not included on slide</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-gap">
+            <h3>4. Staining Color Chart (Exercise 7)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Method</th><th>Target Structure</th><th>Positive / Key Result</th><th>Heat Fix?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Gram Stain</strong></td><td>Cell wall</td><td>Gram (+): purple/blue-black · Gram (-): red</td><td>Yes</td></tr>
+                  <tr><td><strong>3% KOH Test</strong></td><td>Gram (-) cell wall lysis</td><td>Gram (-): viscous mucoid thread (&lt;15 sec) · Gram (+): disperses</td><td>No (wet slide)</td></tr>
+                  <tr><td><strong>Sudan Black B</strong></td><td>PHB lipid granules</td><td>Granules: blue-black/blue-gray · Rest of cell: light pink</td><td>Yes (smear)</td></tr>
+                  <tr><td><strong>Anthony's Method</strong></td><td>Capsule (20% CuSO4)</td><td>Cell: violet/dark blue · Capsule: faint blue / blue-violet / colorless</td><td><strong>NO</strong></td></tr>
+                  <tr><td><strong>India Ink Method</strong></td><td>Capsule (negative stain)</td><td>Background: black · Cell: violet · Capsule: clear halo</td><td><strong>NO</strong></td></tr>
+                  <tr><td><strong>Bartholomew &amp; Mittwer</strong></td><td>Endospores ("cold" method)</td><td>Spores: green · Vegetative cell: red</td><td>Yes (flame fix)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">All Flagged Slide Quirks to Watch Out For</div>
+            <ul>
+              <li><strong>Ex. 2 TZCA vs. TTC:</strong> Slide 12 autoclaves TZC salt (0.5%) &amp; cools agar to "45–100°C"; Slide 19 filter-sterilizes 1% TTC (0.22 µm, do NOT autoclave) &amp; cools agar to 50–55°C.</li>
+              <li><strong>Ex. 4 Slide 17 Formula:</strong> <code>(A+B+C+D+E) × 50,000</code> matches true 0.004 mm³ medium-square geometry; the printed <code>0.001 mm³</code> ratio gives a 4× higher number.</li>
+              <li><strong>Ex. 5 File Title:</strong> Scanned handout <code>Ex.5_PPAT115.pdf</code> is titled "Exercise No. 4" on page 1.</li>
+              <li><strong>Ex. 7 Spore Stain:</strong> Slide 18 has a stray copy-pasted India ink bullet; Slide 19's diagram shows steaming (5 min) while the text describes the "cold" method (10 min malachite green, no heat).</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  /* =========================================================================
+     7. MAIN RENDER & EVENT DELEGATION
+     ========================================================================= */
+
+  function render() {
+    const main = document.getElementById('appMain');
+    if (state.view === 'home') main.innerHTML = renderHome();
+    else if (state.view === 'topics') main.innerHTML = renderTopicPage();
+    else if (state.view === 'drills') main.innerHTML = renderDrills();
+    else if (state.view === 'cheatsheet') main.innerHTML = renderCheatSheet();
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-nav') === state.view);
+    });
+    updateGlobalScorePill();
+  }
+
+  function setView(nextView) {
+    state.view = nextView;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Bottom nav & brand click
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => setView(btn.getAttribute('data-nav')));
+  });
+  document.getElementById('brandHomeBtn').addEventListener('click', () => setView('home'));
+
+  // Delegated click handler on main
+  document.getElementById('appMain').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    const action = btn.getAttribute('data-action');
+    if (action === 'start-topics') { setView('topics'); return; }
+    if (action === 'go-drills') { setView('drills'); return; }
+    if (action === 'go-cheatsheet') { setView('cheatsheet'); return; }
+
+    if (btn.hasAttribute('data-open-topic')) {
+      state.topicIndex = parseInt(btn.getAttribute('data-open-topic'), 10);
+      setView('topics');
+      return;
+    }
+
+    if (btn.hasAttribute('data-select-topic')) {
+      state.topicIndex = parseInt(btn.getAttribute('data-select-topic'), 10);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (btn.hasAttribute('data-step-topic')) {
+      const delta = parseInt(btn.getAttribute('data-step-topic'), 10);
+      const next = state.topicIndex + delta;
+      if (next >= 0 && next < TOPICS.length) {
+        state.topicIndex = next;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (btn.hasAttribute('data-qc-key')) {
+      const key = btn.getAttribute('data-qc-key');
+      const opt = parseInt(btn.getAttribute('data-qc-opt'), 10);
+      state.quickAnswers[key] = opt;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-reset-qc')) {
+      const tid = btn.getAttribute('data-reset-qc');
+      Object.keys(state.quickAnswers).forEach(k => {
+        if (k.startsWith(tid + '_')) delete state.quickAnswers[k];
+      });
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-drill-tab')) {
+      state.drillTab = btn.getAttribute('data-drill-tab');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (btn.hasAttribute('data-mcq-id')) {
+      const id = btn.getAttribute('data-mcq-id');
+      const opt = parseInt(btn.getAttribute('data-mcq-opt'), 10);
+      state.mcqAnswers[id] = opt;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-tf-id')) {
+      const id = btn.getAttribute('data-tf-id');
+      const val = btn.getAttribute('data-tf-val') === 'true';
+      state.tfAnswers[id] = val;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-reveal-id')) {
+      state.idRevealed[btn.getAttribute('data-reveal-id')] = true;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-reveal-enum')) {
+      state.enumRevealed[btn.getAttribute('data-reveal-enum')] = true;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-reveal-essay')) {
+      state.essayRevealed[btn.getAttribute('data-reveal-essay')] = true;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-grade-type')) {
+      const type = btn.getAttribute('data-grade-type');
+      const id = btn.getAttribute('data-grade-id');
+      const val = btn.getAttribute('data-grade-val');
+      if (type === 'id') state.idGrade[id] = val;
+      else if (type === 'enum') state.enumGrade[id] = val;
+      else if (type === 'essay') state.essayGrade[id] = val;
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-match-set')) {
+      const setId = btn.getAttribute('data-match-set');
+      const side = btn.getAttribute('data-match-side');
+      const key = btn.getAttribute('data-match-key');
+      const ms = state.matchState[setId];
+      const setObj = MATCH_SETS.find(s => s.id === setId);
+
+      if (side === 'left') {
+        ms.selectedLeft = (ms.selectedLeft === key) ? null : key;
+        ms.wrongPair = null;
+        render();
+        return;
+      }
+
+      if (side === 'right' && ms.selectedLeft) {
+        if (ms.selectedLeft === key) {
+          ms.matched[key] = true;
+          const pair = setObj.pairs.find(p => p.key === key);
+          ms.lastExp = `Matched: ${pair.left} — ${pair.exp}`;
+          ms.selectedLeft = null;
+          ms.wrongPair = null;
+        } else {
+          ms.wrongPair = { left: ms.selectedLeft, right: key };
+          ms.lastExp = 'Not a match — try another pair from Column B.';
+        }
+        render();
+        return;
+      }
+    }
+
+    if (btn.hasAttribute('data-shuffle')) {
+      const kind = btn.getAttribute('data-shuffle');
+      if (kind === 'mcq') state.mcqOrder = shuffleArray(state.mcqOrder);
+      else if (kind === 'tf') state.tfOrder = shuffleArray(state.tfOrder);
+      else if (kind === 'id') state.idOrder = shuffleArray(state.idOrder);
+      else if (kind === 'enum') state.enumOrder = shuffleArray(state.enumOrder);
+      else if (kind === 'essay') state.essayOrder = shuffleArray(state.essayOrder);
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-retake')) {
+      const kind = btn.getAttribute('data-retake');
+      if (kind === 'mcq') state.mcqAnswers = {};
+      else if (kind === 'tf') state.tfAnswers = {};
+      else if (kind === 'id') { state.idRevealed = {}; state.idGrade = {}; state.idInput = {}; }
+      else if (kind === 'enum') { state.enumRevealed = {}; state.enumGrade = {}; }
+      else if (kind === 'match') { MATCH_SETS.forEach(initMatchSet); }
+      else if (kind === 'essay') { state.essayRevealed = {}; state.essayGrade = {}; state.essayNotes = {}; }
+      render();
+      return;
+    }
+  });
+
+  // Delegated input & change handlers
+  document.getElementById('appMain').addEventListener('input', (e) => {
+    if (e.target.hasAttribute('data-id-input')) {
+      state.idInput[e.target.getAttribute('data-id-input')] = e.target.value;
+    } else if (e.target.hasAttribute('data-essay-input')) {
+      state.essayNotes[e.target.getAttribute('data-essay-input')] = e.target.value;
+    }
+  });
+
+  document.getElementById('appMain').addEventListener('change', (e) => {
+    if (e.target.id === 'drillFilterSelect') {
+      state.drillFilter = e.target.value;
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
